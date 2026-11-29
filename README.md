@@ -1,63 +1,88 @@
-# Astro Starter Kit: Blog
+# Okuime's Home
 
-```sh
-npm create astro@latest -- --template blog
-```
+個人網站：文章、隨筆、收藏與專題。以 Astro 建置，輸出靜態檔案並部署在 GitHub Pages。
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 技術棧
 
-Features:
+- **Astro 7**（靜態輸出、內容集合、`astro:assets` 圖片處理）
+- **MDX**：長文與需要元件的文章
+- **Astro Fonts**：Atkinson 自託管，中文字體以 `fallbacks` 指定（PingFang TC / Microsoft JhengHei / Noto Sans TC）
+- 沒有前端框架；只有少量原生腳本（主題切換、圖片燈箱、音樂播放器、頁面轉場）
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## 目錄結構
 
 ```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+src/
+  components/   共用介面元件（Header、Footer、PostCard、Icon、燈箱…）
+  content/      文章集合：blog、essays
+  layouts/      頁面骨架：BaseLayout、BlogPost
+  lib/          站內工具：url、content、tags
+  pages/        路由（含 /tags）
+  styles/       全域樣式
+scripts/        Word 轉換器、品牌資產產生器
+docs/           文件與專案紀錄
+public/         靜態資源（favicon 等）
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 開發與建置
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # 輸出到 dist/
+npm run preview
+```
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+## 新增文章
 
-Any static assets, like images, can be placed in the `public/` directory.
+1. 建立 `src/content/blog/<slug>/index.md`（需要元件時用 `.mdx`）。
+2. 圖片放在同層的 `images/`，在 frontmatter 以相對路徑引用。
+3. Frontmatter：
 
-## 🧞 Commands
+```yaml
+title: 文章標題
+description: 一句話摘要，會用在列表與分享卡片
+pubDate: 2026-11-30
+updatedDate: 2026-12-02   # 選填
+heroImage: ./images/cover.jpg
+tags: ["鐵道", "東京"]     # 選填，會產生標籤頁
+draft: false              # 選填，true 時不會出現在任何產物
+lang: zh-Hant             # 選填，文章語言與站點不同時使用
+```
 
-All commands are run from the root of the project, from a terminal:
+`draft: true` 的文章不會進入列表、RSS、sitemap 或建置結果。
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## 站點配置與擴充
 
-## 👀 Want to learn more?
+- **導覽與社交連結**：`src/consts.ts` 的 `NAV_ITEMS` / `SOCIAL_LINKS`。首頁分區卡片、關於頁列表都由此生成，新增板塊只改一處。
+- **站內路徑**：一律使用 `src/lib/url.ts` 的 `withBase()`，不要手動拼接 `BASE_URL`（部署在子路徑時會出錯）。
+- **文章查詢**：`src/lib/content.ts` 的 `getPublished()` / `getPublishedEntries()`；新增內容集合時沿用同一入口。
+- **標籤**：`src/lib/tags.ts` 彙整 `tags`，頁面在 `src/pages/tags/`。
+- **新增集合**：在 `src/content.config.ts` 以共用的 `basePost` 擴充，再於 `CollectionName` 加入名稱。
 
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Word → MDX
 
-## Credit
+長稿先在 Word 完成，再由 `scripts/word-to-mdx.py` 轉換：
 
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+```sh
+python scripts/word-to-mdx.py <file.docx> --date 2026-11-30 --description "摘要"
+```
+
+用法與已知限制見 `docs/word-to-mdx-guide.md`。**DOCX 是排版基準**：轉換後要對照文件檢查字級、對齊、強調與圖片位置，建置成功不代表還原正確。
+
+## 品牌資產
+
+```sh
+python scripts/generate-brand-assets.py
+```
+
+產生 `src/assets/og-default.png`（1200×630 分享卡）與 `public/favicon.ico`，視覺與 `public/favicon.svg` 一致。
+
+## 部署
+
+推送到 `master` 後由 `.github/workflows/deploy.yml` 建置並發布到 GitHub Pages，站點位於 `/DeluxeAvidSite` 子路徑。
+
+## 相關文件
+
+- `AGENTS.md`：協作方式、DOCX 排版規範與驗證要求
+- `docs/project-history/`：階段性成果與後續規劃
