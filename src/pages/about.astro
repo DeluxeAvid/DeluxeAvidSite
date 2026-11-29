@@ -8,7 +8,7 @@ const sections = NAV_ITEMS.filter(
 );
 ---
 
-<BaseLayout title="關於" description="這個站的用途、分區與建置方式。">
+<BaseLayout title="關於" description="這個站的用途與分區。">
     <h1>關於</h1>
 
     <p class="lead">
@@ -28,14 +28,6 @@ const sections = NAV_ITEMS.filter(
             ))
         }
     </ul>
-
-    <h2>建置</h2>
-
-    <p>
-        以 Astro 產生靜態頁面，文章使用 Markdown 與 MDX。
-        較長的稿子先在 Word 完成，再由轉換器整理成網站格式，
-        保留原本的段落順序、字級與圖片位置。
-    </p>
 </BaseLayout>
 
 <style>
