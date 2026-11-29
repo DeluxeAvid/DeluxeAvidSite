@@ -51,6 +51,9 @@
 			0 8px 24px rgba(0, 0, 0, 25%),
 			0 16px 32px rgba(0, 0, 0, 30%);
 }
+html {
+	scroll-padding-top: 5.5rem;
+}
 body {
 	font-family: var(--font-atkinson);
 	margin: 0;
@@ -85,6 +88,7 @@ h6 {
 	margin: 0 0 0.5rem 0;
 	color: var(--text-primary);
 	line-height: 1.2;
+	text-wrap: balance;
 }
 h1 {
 	font-size: 3.052em;
@@ -111,8 +115,20 @@ a {
 a:hover {
 	color: var(--accent);
 }
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+::selection {
+	background: color-mix(in srgb, var(--accent) 28%, transparent);
+}
 p {
 	margin-bottom: 1em;
+	text-wrap: pretty;
 }
 .prose p {
 	margin-bottom: 2em;
@@ -134,9 +150,9 @@ img {
 }
 code {
 	padding: 2px 5px;
-	background-color: var(--surface-bg);
+	background-color: rgb(var(--gray-light));
     color: var(--text-primary);
-	border-radius: 2px;
+	border-radius: 4px;
 }
 pre {
 	padding: 1.5em;

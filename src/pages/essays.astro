@@ -1,99 +1,56 @@
-
 ---
-import { Image } from 'astro:assets';
-import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import FormattedDate from '../components/FormattedDate.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import { byNewest, getPublished } from "../lib/content";
 
-const posts = (await getCollection('essays')).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = byNewest(await getPublished("essays"));
 ---
 
-<BaseLayout title="隨筆" variant="wide">
-    <section>
-        <h1>隨筆</h1>
-        <p>一些日常思考、觀察與隨手記錄。</p>
+<BaseLayout
+	title="隨筆"
+	description="日常觀察、生活記錄與較短的思考。"
+	variant="wide"
+>
+	<header class="page-head">
+		<h1>隨筆</h1>
+		<p>日常觀察、生活記錄與較短的思考。目前共 {posts.length} 篇。</p>
+	</header>
 
-        <ul>
-            {posts.map((post) => (
-                <li>
-                    <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/essays/${post.id}/`}>
-                        {post.data.heroImage && (
-                            <Image
-                                width={720}
-                                height={360}
-                                src={post.data.heroImage}
-                                alt=""
-                            />
-                        )}
-                        <h4 class="title">{post.data.title}</h4>
-                        <p class="date">
-                            <FormattedDate date={post.data.pubDate} />
-                        </p>
-                    </a>
-                </li>
-            ))}
-        </ul>
-    </section>
+	{
+		posts.length > 0 ? (
+			<div class="grid">
+				{posts.map((post) => (
+					<PostCard collection="essays" entry={post} />
+				))}
+			</div>
+		) : (
+			<p class="empty">還沒有隨筆，正在整理中。</p>
+		)
+	}
 </BaseLayout>
 
 <style>
-    ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 2rem;
-        list-style-type: none;
-        margin: 0;
-        padding: 0;
-    }
+	.page-head {
+		margin-bottom: 2rem;
+	}
 
-    ul li {
-        width: calc(50% - 1rem);
-    }
+	.page-head h1 {
+		margin: 0 0 0.4rem;
+		font-size: 2.2em;
+	}
 
-    ul li * {
-        text-decoration: none;
-        transition: 0.2s ease;
-    }
+	.page-head p {
+		margin: 0;
+		color: var(--text-secondary);
+	}
 
-    ul li img {
-        margin-bottom: 0.5rem;
-        border-radius: 12px;
-    }
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 1.5rem;
+	}
 
-    ul li a {
-        display: block;
-    }
-
-    .title {
-        margin: 0;
-        color: rgb(var(--black));
-        line-height: 1;
-    }
-
-    .date {
-        margin: 0;
-        color: rgb(var(--gray));
-    }
-
-    ul li a:hover h4,
-    ul li a:hover .date {
-        color: rgb(var(--accent));
-    }
-
-    ul a:hover img {
-        box-shadow: var(--box-shadow);
-    }
-
-    @media (max-width: 720px) {
-        ul {
-            gap: 0.5em;
-        }
-
-        ul li {
-            width: 100%;
-            text-align: center;
-        }
-    }
+	.empty {
+		color: var(--text-secondary);
+	}
 </style>

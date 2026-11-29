@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/url";
+---
+
+<BaseLayout title="頁面不存在" description="找不到你要的頁面。">
+	<section class="not-found">
+		<p class="code">404</p>
+		<h1>這裡什麼也沒有</h1>
+		<p class="lead">
+			你要找的頁面可能已經移動、刪除，或從來沒有存在過。
+		</p>
+		<p class="links">
+			<a href={withBase("/")}>回到首頁</a>
+			<span aria-hidden="true">·</span>
+			<a href={withBase("/blog")}>看看博客</a>
+		</p>
+	</section>
+</BaseLayout>
+
+<style>
+	.not-found {
+		padding: 4rem 0;
+	}
+
+	.code {
+		margin: 0 0 0.5rem;
+		color: var(--accent);
+		font-size: 0.85rem;
+		font-weight: 700;
+		letter-spacing: 0.3em;
+	}
+
+	h1 {
+		margin: 0 0 1rem;
+		font-size: 2rem;
+		line-height: 1.25;
+	}
+
+	.lead {
+		margin: 0;
+		color: var(--text-secondary);
+	}
+
+	.links {
+		display: flex;
+		gap: 0.6rem;
+		margin-top: 1.5rem;
+		font-size: 0.95rem;
+	}
+
+	.links a {
+		color: var(--accent);
+		text-decoration: none;
+	}
+
+	.links a:hover {
+		text-decoration: underline;
+	}
+</style>

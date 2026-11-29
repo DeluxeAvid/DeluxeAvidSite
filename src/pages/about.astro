@@ -1,37 +1,93 @@
-
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { NAV_ITEMS } from '../consts';
+import { withBase } from '../lib/url';
+
+const sections = NAV_ITEMS.filter(
+    (item) => item.description && item.href !== '/about',
+);
 ---
 
-<BaseLayout title="關於">
-    <h1>關於本站</h1>
+<BaseLayout title="關於" description="這個站的用途、分區與建置方式。">
+    <h1>關於</h1>
 
-    <p>
-        這是一個個人網站，用於記錄感興趣的事物、整理收藏，
-        以及保存值得長期探索和討論的內容。
+    <p class="lead">
+        這裡存放文章、隨筆與收藏整理。沒有固定主題，
+        寫下覺得值得留下來的東西。
     </p>
 
-    <h2>本站內容</h2>
+    <h2>分區</h2>
 
-    <ul>
-        <li>
-            <strong>Blog</strong>：日常文章與各類記錄。
-        </li>
-        <li>
-            <strong>Essays</strong>：個人隨筆與思考。
-        </li>
-        <li>
-            <strong>Showcase</strong>：收藏、作品與資料展示。
-        </li>
-        <li>
-            <strong>Projects</strong>：系統性討論與長期企劃。
-        </li>
+    <ul class="sections">
+        {
+            sections.map((item) => (
+                <li>
+                    <a href={withBase(item.href)}>{item.label}</a>
+                    <span>{item.description}</span>
+                </li>
+            ))
+        }
     </ul>
 
-    <h2>關於作者</h2>
+    <h2>建置</h2>
 
     <p>
-        一個對遊戲、文化與技術等領域抱有興趣，
-        喜歡整理和記錄的人。
+        以 Astro 產生靜態頁面，文章使用 Markdown 與 MDX。
+        較長的稿子先在 Word 完成，再由轉換器整理成網站格式，
+        保留原本的段落順序、字級與圖片位置。
     </p>
 </BaseLayout>
+
+<style>
+    h1 {
+        margin-bottom: 1rem;
+        font-size: 2.2rem;
+    }
+
+    .lead {
+        margin-bottom: 2.5rem;
+        color: var(--text-secondary);
+        font-size: 1.05rem;
+    }
+
+    h2 {
+        margin: 2rem 0 0.8rem;
+        font-size: 1.05rem;
+        letter-spacing: 0.06em;
+    }
+
+    .sections {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .sections li {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid rgb(var(--gray-light));
+        font-size: 0.95rem;
+    }
+
+    .sections a {
+        flex-shrink: 0;
+        color: var(--text-primary);
+        text-decoration: none;
+    }
+
+    .sections a:hover {
+        color: var(--accent);
+    }
+
+    .sections span {
+        color: var(--text-secondary);
+    }
+
+    @media (max-width: 620px) {
+        .sections li {
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+    }
+</style>

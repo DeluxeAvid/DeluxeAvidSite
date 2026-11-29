@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import FormattedDate from "./FormattedDate.astro";
+import { withBase } from "../lib/url";
+
+type Props = {
+	collection: "blog" | "essays";
+	entry: CollectionEntry<"blog"> | CollectionEntry<"essays">;
+};
+
+const { collection, entry } = Astro.props;
+const { title, description, pubDate, heroImage } = entry.data;
+const href = withBase(`/${collection}/${entry.id}`);
+---
+
+<article class="card">
+	<a href={href}>
+		<div class="thumb">
+			{
+				heroImage ? (
+					<Image src={heroImage} alt="" width={800} height={450} />
+				) : (
+					<div class="thumb-placeholder" aria-hidden="true" />
+				)
+			}
+		</div>
+
+		<div class="body">
+			<p class="date"><FormattedDate date={pubDate} /></p>
+			<h3>{title}</h3>
+			<p class="description">{description}</p>
+		</div>
+	</a>
+</article>
+
+<style>
+	.card {
+		height: 100%;
+		border: 1px solid rgb(var(--gray-light));
+		border-radius: 12px;
+		overflow: hidden;
+		background: var(--surface-bg);
+		transition:
+			border-color 0.2s ease,
+			transform 0.2s ease;
+	}
+
+	.card:hover {
+		border-color: rgb(var(--gray));
+		transform: translateY(-2px);
+	}
+
+	.card a {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.thumb {
+		aspect-ratio: 16 / 9;
+		background: rgb(var(--gray-light));
+		overflow: hidden;
+	}
+
+	.thumb :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 0;
+	}
+
+	.thumb-placeholder {
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(
+			135deg,
+			rgb(var(--gray-light)),
+			var(--surface-bg)
+		);
+	}
+
+	.body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding: 1.1rem 1.2rem 1.25rem;
+	}
+
+	.date {
+		margin: 0;
+		color: rgb(var(--gray));
+		font-size: 0.78rem;
+		letter-spacing: 0.04em;
+	}
+
+	h3 {
+		margin: 0;
+		color: var(--text-primary);
+		font-size: 1.2rem;
+		line-height: 1.35;
+	}
+
+	.description {
+		margin: 0;
+		color: var(--text-secondary);
+		font-size: 0.9rem;
+		line-height: 1.6;
+	}
+
+	.card:hover h3 {
+		color: var(--accent);
+	}
+</style>

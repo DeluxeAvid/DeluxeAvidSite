@@ -14,7 +14,16 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: "Atkinson",
       cssVariable: "--font-atkinson",
-      fallbacks: ["sans-serif"],
+      // `fallbacks` are appended before the generic family, so Chinese glyphs
+      // resolve to a concrete CJK face instead of whatever the OS happens to pick.
+      fallbacks: [
+        "system-ui",
+        "PingFang TC",
+        "Hiragino Sans TC",
+        "Microsoft JhengHei",
+        "Noto Sans TC",
+        "sans-serif",
+      ],
       options: {
         variants: [
           {
