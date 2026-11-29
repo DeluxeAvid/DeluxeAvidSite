@@ -3,12 +3,38 @@
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
+import { satteri } from "@astrojs/markdown-satteri";
+import { defineHastPlugin } from "satteri";
+
+const externalLinks = defineHastPlugin({
+  name: "external-links",
+  element: {
+    filter: ["a"],
+    visit(node, ctx) {
+      const href = node.properties?.href;
+
+      if (typeof href === "string" && /^https?:\/\//i.test(href)) {
+        const url = new URL(href);
+
+        if (url.origin !== "https://deluxeavid.github.io") {
+          ctx.setProperty(node, "target", "_blank");
+          ctx.setProperty(node, "rel", "noopener noreferrer");
+        }
+      }
+    },
+  },
+});
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://deluxeavid.github.io',
   base: import.meta.env.DEV ? '/' : '/DeluxeAvidSite',
-  integrations: [mdx(), sitemap()],
+  markdown: {
+    processor: satteri({
+      hastPlugins: [externalLinks],
+  }),
+  },
+  integrations: [mdx({ extendMarkdownConfig: true }), sitemap()],
   fonts: [
     {
       provider: fontProviders.local(),
