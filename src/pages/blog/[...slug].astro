@@ -1,15 +1,18 @@
+
 ---
 import { type CollectionEntry, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import VideoEmbed from '../../components/VideoEmbed.astro';
 import { getPublished } from '../../lib/content';
 
 export async function getStaticPaths() {
-	const posts = await getPublished('blog');
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
-	}));
+  const posts = await getPublished('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: post,
+  }));
 }
+
 type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
@@ -17,5 +20,5 @@ const { Content } = await render(post);
 ---
 
 <BlogPost {...post.data}>
-	<Content />
+  <Content components={{ VideoEmbed }} />
 </BlogPost>

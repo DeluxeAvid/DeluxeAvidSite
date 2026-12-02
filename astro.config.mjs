@@ -5,6 +5,7 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig, fontProviders } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
 import { defineHastPlugin } from "satteri";
+import remarkYoutubeEmbed from "./src/lib/remark-youtube-embed.mjs";
 
 const externalLinks = defineHastPlugin({
   name: "external-links",
@@ -31,6 +32,7 @@ export default defineConfig({
   base: import.meta.env.DEV ? '/' : '/DeluxeAvidSite',
   markdown: {
     processor: satteri({
+      mdastPlugins: [remarkYoutubeEmbed],
       hastPlugins: [externalLinks],
   }),
   },
