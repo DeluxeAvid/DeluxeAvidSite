@@ -1,158 +1,733 @@
-
-<div class="music-player" transition:persist="music-player">
+<!--
+  The Spotify playlist embed is cross-origin and does not expose the current
+  track, artist, album or artwork without adding another API. Keep this
+  component at playlist level: the native embed remains the source of track
+  information, and the custom UI must not invent it.
+-->
+<div
+  class="music-player"
+  transition:persist="music-player"
+  data-expanded="false"
+>
   <button
-    class="toggle-button"
+    class="player-bar"
     id="music-player-toggle"
     type="button"
     aria-expanded="false"
     aria-controls="music-player-panel"
+    aria-label="展開音樂播放器"
   >
-    <span aria-hidden="true">♫</span>
-    <span>音樂播放器</span>
-    <span class="arrow" aria-hidden="true">⌃</span>
+    <span class="signal" aria-hidden="true">
+      <span class="signal-dot"></span>
+      <span class="signal-bars">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </span>
+
+    <span class="bar-identity">
+      <span class="bar-title">Music Player</span>
+      <span class="bar-source">
+        <span>Spotify</span>
+        <span class="bar-source-sep" aria-hidden="true">/</span>
+        <span>Blog</span>
+      </span>
+    </span>
+
+    <span class="bar-context">
+      <span class="bar-context-title">Blog Playlist</span>
+      <span class="bar-context-meta">Spotify native</span>
+    </span>
+
+    <span class="bar-toggle" aria-hidden="true">
+      <svg
+        viewBox="0 0 16 16"
+        width="15"
+        height="15"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3.25 9.75 8 5l4.75 4.75"></path>
+      </svg>
+    </span>
   </button>
 
   <section
     class="player-panel"
     id="music-player-panel"
-    hidden
-    aria-label="音樂播放器"
+    aria-label="Spotify Blog Playlist"
+    inert
   >
-    <div class="panel-header">
-      <strong>Music Player</strong>
-      <span class="status">Spotify · Blog</span>
-    </div>
+    <div class="panel-clip">
+      <div class="panel-surface">
+        <div class="panel-grid">
+          <aside class="player-mark" aria-hidden="true">
+            <span class="mark-index">01</span>
+            <span class="mark-letter">B.</span>
+            <span class="mark-caption">Spotify playlist</span>
+          </aside>
 
-    <div class="player-content">
-      <iframe
-        title="Spotify Blog Playlist"
-        style="border-radius: 12px"
-        src="https://open.spotify.com/embed/playlist/6AThdWA2nmcKX3Nyzkhxlh?utm_source=generator&si=4ea7248f07f7460f"
-        width="100%"
-        height="352"
-        frameBorder="0"
-        allowfullscreen=""
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-      ></iframe>
+          <div class="player-main">
+            <div class="now-heading">
+              <span class="now-label">
+                <span class="now-dot" aria-hidden="true"></span>
+                Now Playing
+              </span>
+              <span class="now-source">Spotify · Native</span>
+            </div>
+
+            <div class="player-content">
+              <iframe
+                title="Spotify Blog Playlist"
+                style="border-radius: 12px"
+                src="https://open.spotify.com/embed/playlist/6AThdWA2nmcKX3Nyzkhxlh?utm_source=generator&si=4ea7248f07f7460f"
+                width="100%"
+                height="352"
+                frameBorder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <aside class="player-decor" aria-hidden="true">
+            <span class="decor-label">Blog<br />Playlist</span>
+            <span class="decor-meta">Spotify<br />Native</span>
+            <span class="decor-index">01</span>
+            <span class="decor-stripes"></span>
+          </aside>
+        </div>
+      </div>
     </div>
   </section>
 </div>
 
 <script>
-  document.addEventListener("click", (event) => {
-    const target = event.target;
+  const playerWindow = window as Window & {
+    __musicPlayerInteractionBound?: boolean;
+  };
 
-    if (!(target instanceof Element)) {
-      return;
-    }
+  if (!playerWindow.__musicPlayerInteractionBound) {
+    playerWindow.__musicPlayerInteractionBound = true;
 
-    const toggle = target.closest<HTMLButtonElement>(
-      "#music-player-toggle",
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
     );
+    const beamDuration = 2600;
+    const beamTimers = new WeakMap<HTMLElement, number>();
 
-    if (!toggle) {
-      return;
+    function playBorderBeam(player: HTMLElement) {
+      if (reduceMotion.matches) {
+        return;
+      }
+
+      const bar = player.querySelector<HTMLElement>(".player-bar");
+
+      if (!bar || bar.classList.contains("is-beaming")) {
+        return;
+      }
+
+      bar.classList.add("is-beaming");
+
+      const previousTimer = beamTimers.get(bar);
+
+      if (previousTimer) {
+        window.clearTimeout(previousTimer);
+      }
+
+      beamTimers.set(
+        bar,
+        window.setTimeout(() => {
+          bar.classList.remove("is-beaming");
+          beamTimers.delete(bar);
+        }, beamDuration),
+      );
     }
 
-    const panel = document.querySelector<HTMLElement>(
-      "#music-player-panel",
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+
+      if (!(target instanceof Element)) {
+        return;
+      }
+
+      const toggle = target.closest<HTMLButtonElement>(
+        "#music-player-toggle",
+      );
+
+      if (!toggle) {
+        return;
+      }
+
+      const player = toggle.closest<HTMLElement>(".music-player");
+      const panel = player?.querySelector<HTMLElement>(
+        "#music-player-panel",
+      );
+
+      if (!player || !panel) {
+        return;
+      }
+
+      const nextExpanded =
+        toggle.getAttribute("aria-expanded") !== "true";
+
+      toggle.setAttribute("aria-expanded", String(nextExpanded));
+      toggle.setAttribute(
+        "aria-label",
+        nextExpanded ? "收合音樂播放器" : "展開音樂播放器",
+      );
+      player.dataset.expanded = String(nextExpanded);
+      panel.toggleAttribute("inert", !nextExpanded);
+    });
+
+    // Mouse/pen hover: trigger once per entry into the player, not on
+    // transitions between the player's own children.
+    document.addEventListener("pointerover", (event) => {
+      if (event.pointerType !== "mouse") {
+        return;
+      }
+
+      const target = event.target;
+
+      if (!(target instanceof Element)) {
+        return;
+      }
+
+      const player = target.closest<HTMLElement>(".music-player");
+
+      if (!player) {
+        return;
+      }
+
+      const from = event.relatedTarget;
+
+      if (from instanceof Node && player.contains(from)) {
+        return;
+      }
+
+      playBorderBeam(player);
+    });
+
+    // Touch/pen devices have no hover. Trigger on the first interaction with
+    // the bar without swallowing the click that expands the panel.
+    document.addEventListener(
+      "pointerdown",
+      (event) => {
+        if (event.pointerType === "mouse") {
+          return;
+        }
+
+        const target = event.target;
+
+        if (!(target instanceof Element)) {
+          return;
+        }
+
+        const bar = target.closest<HTMLElement>(".player-bar");
+        const player = bar?.closest<HTMLElement>(".music-player");
+
+        if (player) {
+          playBorderBeam(player);
+        }
+      },
+      { passive: true },
     );
-
-    if (!panel) {
-      return;
-    }
-
-    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
-
-    toggle.setAttribute("aria-expanded", String(!isExpanded));
-    panel.hidden = isExpanded;
-  });
+  }
 </script>
 
 <style>
+  @property --mp-border-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+
   .music-player {
+    --mp-acid: #efff00;
+    --mp-lime: #b6ff00;
+    --mp-green: #39e75f;
+    --mp-charcoal: #171a16;
+    --mp-charcoal-raised: #1d211b;
+    --mp-warm-white: #f5f3ee;
+    --mp-soft-gray: #a5aa9f;
+    --mp-divider: #42483e;
+    --mp-display: "Oswald", "Arial Narrow", Arial, sans-serif;
+    --mp-ui:
+      var(--font-atkinson), "Noto Sans TC", "PingFang TC",
+      "Microsoft JhengHei", sans-serif;
+    --mp-bar-width: min(400px, calc(100vw - 32px));
+    --mp-panel-width: min(720px, calc(100vw - 32px));
+    --mp-bar-radius: 18px;
+
     position: fixed;
     right: 24px;
     bottom: 24px;
     z-index: 1000;
-    width: min(320px, calc(100vw - 32px));
-    color: var(--text-primary);
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    width: var(--mp-bar-width);
+    color: var(--mp-warm-white);
+    font-family: var(--mp-ui);
+    line-height: 1.4;
+    color-scheme: dark;
+    pointer-events: none;
+    transition: width 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  .toggle-button {
+  .music-player[data-expanded="true"] {
+    width: var(--mp-panel-width);
+  }
+
+  .music-player > * {
+    pointer-events: auto;
+  }
+
+  .music-player *,
+  .music-player *::before,
+  .music-player *::after {
+    box-sizing: border-box;
+  }
+
+  .player-bar {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 10px;
     width: 100%;
-    padding: 12px 16px;
-    border: 1px solid var(--text-secondary);
-    border-radius: 12px;
-    background: var(--surface-bg);
-    color: var(--text-primary);
+    min-height: 60px;
+    padding: 10px 12px 10px 14px;
+    border: 1px solid rgba(239, 255, 0, 0.28);
+    border-radius: var(--mp-bar-radius);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.045),
+        transparent 45%
+      ),
+      var(--mp-charcoal);
+    color: var(--mp-warm-white);
     font: inherit;
+    text-align: left;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    box-shadow:
+      0 18px 38px -18px rgba(0, 0, 0, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition:
+      border-color 0.22s ease,
+      box-shadow 0.22s ease;
   }
 
-  .toggle-button > span:first-child {
-    font-size: 1.3rem;
+  .player-bar:hover {
+    border-color: rgba(239, 255, 0, 0.5);
+    box-shadow:
+      0 20px 44px -18px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
-  .arrow {
-    transition: transform 0.2s ease;
+  .player-bar.is-beaming {
+    border-color: rgba(239, 255, 0, 0.55);
+    box-shadow:
+      0 0 0 1px rgba(239, 255, 0, 0.08),
+      0 20px 44px -18px rgba(0, 0, 0, 0.85),
+      0 0 24px -8px rgba(182, 255, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
-  .toggle-button[aria-expanded="true"] .arrow {
+  .player-bar:focus-visible {
+    outline: 2px solid var(--mp-acid);
+    outline-offset: 4px;
+    border-radius: var(--mp-bar-radius);
+  }
+
+  .player-bar::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    border: 2px solid transparent;
+    border-radius: calc(var(--mp-bar-radius) + 1px);
+    background: conic-gradient(
+        from var(--mp-border-angle),
+        transparent 0deg 246deg,
+        var(--mp-acid) 286deg,
+        var(--mp-lime) 312deg,
+        var(--mp-green) 332deg,
+        transparent 352deg
+      )
+      border-box;
+    -webkit-mask:
+      linear-gradient(#000 0 0) padding-box,
+      linear-gradient(#000 0 0) border-box;
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) padding-box,
+      linear-gradient(#000 0 0) border-box;
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .player-bar.is-beaming::after {
+    opacity: 1;
+    animation: mp-border-beam 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1;
+  }
+
+  .signal {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .signal-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--mp-green);
+    box-shadow: 0 0 0 3px rgba(57, 231, 95, 0.12);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .signal-bars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 14px;
+  }
+
+  .signal-bars > span {
+    display: block;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--mp-green);
+    transform-origin: 50% 100%;
+  }
+
+  .signal-bars > span:nth-child(1) {
+    height: 6px;
+    opacity: 0.65;
+  }
+
+  .signal-bars > span:nth-child(2) {
+    height: 13px;
+  }
+
+  .signal-bars > span:nth-child(3) {
+    height: 9px;
+    opacity: 0.8;
+  }
+
+  .player-bar.is-beaming .signal-dot {
+    box-shadow: 0 0 0 5px rgba(57, 231, 95, 0.22);
+  }
+
+  .player-bar.is-beaming .signal-bars > span {
+    animation: mp-meter 0.8s ease-in-out 2;
+  }
+
+  .player-bar.is-beaming .signal-bars > span:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .player-bar.is-beaming .signal-bars > span:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .bar-identity {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .bar-title {
+    display: block;
+    color: var(--mp-warm-white);
+    font-family: var(--mp-display);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .bar-source {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--mp-soft-gray);
+    font-size: 9.5px;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .bar-source-sep {
+    color: var(--mp-acid);
+  }
+
+  .bar-context {
+    flex: 1 1 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 0;
+    text-align: right;
+  }
+
+  .bar-context-title {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--mp-warm-white);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bar-context-meta {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--mp-soft-gray);
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .bar-toggle {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--mp-acid), var(--mp-lime));
+    color: var(--mp-charcoal);
+    box-shadow: 0 6px 14px -8px rgba(239, 255, 0, 0.8);
+    transition:
+      transform 0.22s ease,
+      box-shadow 0.22s ease,
+      filter 0.22s ease;
+  }
+
+  .bar-toggle svg {
+    display: block;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .player-bar:hover .bar-toggle {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: 0 8px 20px -8px rgba(239, 255, 0, 0.95);
+  }
+
+  .music-player[data-expanded="true"] .bar-toggle svg {
     transform: rotate(180deg);
   }
 
+  .music-player[data-expanded="true"] .player-bar:hover .bar-toggle {
+    transform: translateY(1px);
+  }
+
   .player-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: var(--mp-panel-width);
+    margin-bottom: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition:
+      grid-template-rows 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+      margin-bottom 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.22s ease,
+      transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s linear 0.38s;
+  }
+
+  .music-player[data-expanded="true"] .player-panel {
+    grid-template-rows: 1fr;
     margin-bottom: 10px;
-    padding: 16px;
-    border: 1px solid var(--text-secondary);
-    border-radius: 12px;
-    background: var(--surface-bg);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+      grid-template-rows 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+      margin-bottom 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.28s ease 0.06s,
+      transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s linear 0s;
   }
 
-  .player-panel[hidden] {
-    display: none;
+  .panel-clip {
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 26px 55px -25px rgba(0, 0, 0, 0.7);
   }
 
-  .panel-header {
+  .panel-surface {
+    padding: 18px;
+    border: 1px solid rgba(239, 255, 0, 0.2);
+    border-radius: 18px;
+    background:
+      radial-gradient(
+        120% 80% at 0% 0%,
+        rgba(239, 255, 0, 0.07),
+        transparent 45%
+      ),
+      linear-gradient(150deg, #1c201a 0%, #171a16 55%, #141813 100%);
+  }
+
+  .panel-grid {
+    display: grid;
+    grid-template-columns:
+      120px minmax(0, 1fr)
+      104px;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .player-mark {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    align-items: flex-start;
+    justify-content: space-between;
+    align-self: start;
+    width: 120px;
+    height: 120px;
+    padding: 10px;
+    overflow: hidden;
+    border: 1px solid var(--mp-divider);
+    border-radius: 14px;
+    background:
+      linear-gradient(
+        150deg,
+        rgba(239, 255, 0, 0.14),
+        transparent 42%
+      ),
+      var(--mp-charcoal-raised);
+    box-shadow:
+      0 18px 30px -22px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
-  .status,
-  .player-placeholder small {
-    color: var(--text-secondary);
-    font-size: 0.8rem;
+  .player-mark::after {
+    content: "";
+    position: absolute;
+    right: -36px;
+    bottom: -40px;
+    width: 108px;
+    height: 108px;
+    background: repeating-linear-gradient(
+      135deg,
+      var(--mp-lime) 0 3px,
+      transparent 3px 9px
+    );
+    opacity: 0.32;
+    transform: rotate(9deg);
+    pointer-events: none;
   }
 
-    .player-content {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding-top: 20px;
+  .player-mark > span {
+    position: relative;
+    z-index: 1;
   }
 
-  .track-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  .mark-index {
+    color: var(--mp-lime);
+    font-family: var(--mp-display);
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.2em;
   }
 
-  .track-title {
+  .mark-letter {
+    margin-top: auto;
+    color: var(--mp-acid);
+    font-family: var(--mp-display);
+    font-size: 60px;
     font-weight: 600;
+    line-height: 0.72;
+    letter-spacing: -0.05em;
   }
 
-  .track-artist {
-    color: var(--text-secondary);
-    font-size: 0.85rem;
+  .mark-caption {
+    margin-top: 6px;
+    color: var(--mp-soft-gray);
+    font-size: 8px;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .player-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .now-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 20px;
+  }
+
+  .now-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--mp-warm-white);
+    font-family: var(--mp-display);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .now-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--mp-green);
+    box-shadow: 0 0 0 3px rgba(57, 231, 95, 0.12);
+  }
+
+  .now-source {
+    color: var(--mp-soft-gray);
+    font-size: 9px;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .player-content {
+    min-width: 0;
   }
 
   .player-content iframe {
@@ -160,12 +735,230 @@
     width: 100%;
     height: 352px;
     border: 0;
+    border-radius: 12px;
+    background: #121411;
   }
 
-  @media (max-width: 600px) {
+  .player-decor {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+    padding-left: 16px;
+    border-left: 1px solid var(--mp-divider);
+  }
+
+  .decor-label {
+    color: var(--mp-warm-white);
+    font-family: var(--mp-display);
+    font-size: clamp(12px, 1.8vw, 16px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .decor-meta {
+    color: var(--mp-soft-gray);
+    font-size: 8px;
+    line-height: 1.5;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .decor-index {
+    margin-top: auto;
+    color: var(--mp-lime);
+    font-family: var(--mp-display);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 0.8;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+  }
+
+  .decor-stripes {
+    width: 100%;
+    height: 58px;
+    margin-top: 4px;
+    background: repeating-linear-gradient(
+      135deg,
+      var(--mp-acid) 0 2px,
+      transparent 2px 8px
+    );
+    opacity: 0.55;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 35%
+    );
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 35%);
+  }
+
+  @keyframes mp-border-beam {
+    from {
+      --mp-border-angle: 0deg;
+    }
+
+    to {
+      --mp-border-angle: 360deg;
+    }
+  }
+
+  @keyframes mp-meter {
+    0%,
+    100% {
+      transform: scaleY(1);
+    }
+
+    35% {
+      transform: scaleY(0.45);
+    }
+
+    65% {
+      transform: scaleY(1.25);
+    }
+  }
+
+  @media (max-width: 860px) {
     .music-player {
       right: 16px;
       bottom: 16px;
+    }
+  }
+
+  @media (max-width: 820px) {
+    .panel-surface {
+      padding: 15px;
+    }
+
+    .panel-grid {
+      grid-template-columns:
+        96px minmax(0, 1fr)
+        72px;
+      gap: 14px;
+    }
+
+    .player-mark {
+      width: 96px;
+      height: 96px;
+      padding: 9px;
+      border-radius: 12px;
+    }
+
+    .mark-letter {
+      font-size: 48px;
+    }
+
+    .mark-caption {
+      font-size: 7px;
+      letter-spacing: 0.1em;
+    }
+
+    .player-decor {
+      padding-left: 12px;
+    }
+
+    .decor-index {
+      font-size: 24px;
+    }
+
+    .decor-stripes {
+      height: 44px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .music-player {
+      --mp-bar-width: calc(100vw - 24px);
+      --mp-panel-width: calc(100vw - 24px);
+      --mp-bar-radius: 16px;
+      right: 12px;
+      bottom: 12px;
+    }
+
+    .player-bar {
+      min-height: 56px;
+      gap: 8px;
+      padding: 9px 10px 9px 12px;
+    }
+
+    .bar-title {
+      font-size: 16px;
+    }
+
+    .bar-toggle {
+      width: 32px;
+      height: 32px;
+    }
+
+    .player-panel {
+      margin-bottom: 0;
+    }
+
+    .music-player[data-expanded="true"] .player-panel {
+      margin-bottom: 8px;
+    }
+
+    .panel-surface {
+      padding: 12px;
+      border-radius: 16px;
+    }
+
+    .panel-clip {
+      border-radius: 16px;
+    }
+
+    .panel-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .player-mark,
+    .player-decor {
+      display: none;
+    }
+
+    .player-main {
+      gap: 8px;
+    }
+
+    .now-heading {
+      gap: 8px;
+    }
+
+    .now-source {
+      font-size: 8px;
+      letter-spacing: 0.1em;
+    }
+
+    .player-content iframe {
+      height: 352px;
+      border-radius: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .music-player,
+    .player-panel,
+    .player-bar,
+    .player-bar::after,
+    .bar-toggle,
+    .bar-toggle svg,
+    .signal-dot,
+    .signal-bars > span {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .player-bar.is-beaming::after {
+      opacity: 0;
+    }
+
+    .player-bar.is-beaming .signal-dot,
+    .player-bar.is-beaming .signal-bars > span {
+      box-shadow: 0 0 0 3px rgba(57, 231, 95, 0.12);
     }
   }
 </style>

@@ -42,6 +42,12 @@ const socialImage = new URL(image.src, Astro.url);
 	href={new URL(withBase('/rss.xml'), Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+	rel="stylesheet"
+	href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap"
+/>
 <ClientRouter />
 
 <script is:inline>

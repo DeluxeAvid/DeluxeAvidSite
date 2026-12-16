@@ -29,7 +29,7 @@ const externalLinks = defineHastPlugin({
 // https://astro.build/config
 export default defineConfig({
   site: 'https://deluxeavid.github.io',
-  base: import.meta.env.DEV ? '/' : '/DeluxeAvidSite',
+  base: process.env.NODE_ENV === 'development' ? '/' : '/DeluxeAvidSite',
   markdown: {
     processor: satteri({
       mdastPlugins: [remarkYoutubeEmbed],
@@ -37,6 +37,20 @@ export default defineConfig({
   }),
   },
   integrations: [mdx({ extendMarkdownConfig: true }), sitemap()],
+  // Astro's environments load these CJS helpers through Vite's module runner;
+  // pre-bundle them so content sync and builds work with Vite 8.
+  vite: {
+    optimizeDeps: {
+      include: ['yaml', 'picomatch'],
+    },
+    environments: {
+      astro: {
+        optimizeDeps: {
+          include: ['yaml', 'picomatch'],
+        },
+      },
+    },
+  },
   fonts: [
     {
       provider: fontProviders.local(),
