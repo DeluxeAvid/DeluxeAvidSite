@@ -1,13 +1,29 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import { NAV_ITEMS } from "../consts";
 import { withBase } from "../lib/url";
 import { byNewestRef, getPublishedEntries } from "../lib/content";
 
-const recent = byNewestRef(await getPublishedEntries()).slice(0, 4);
+const published = byNewestRef(await getPublishedEntries());
+const recent = published.slice(0, 4);
+
+// Keep the latest published entry per article collection so each section card
+// can show that collection's newest hero image. The first entry wins even if
+// it has no hero image, so a newer imageless post cannot fall back to an older
+// article's picture.
+const latestImages = new Map<string, ImageMetadata | null>();
+for (const { collection, entry } of published) {
+	const href = `/${collection}`;
+	if (!latestImages.has(href)) {
+		latestImages.set(href, entry.data.heroImage ?? null);
+	}
+}
 
 const sections = NAV_ITEMS.filter((item) => item.description);
+const closingPhoto = withBase("/images/homepage-closing.jfif");
 ---
 
 <BaseLayout>
@@ -49,16 +65,48 @@ const sections = NAV_ITEMS.filter((item) => item.description);
 		)
 	}
 
-	<section class="sections">
-		{
-			sections.map((item) => (
-				<a class="section-card" href={withBase(item.href)}>
-					<h2>{item.label}</h2>
-					<p>{item.description}</p>
-					<span class="more" aria-hidden="true">進入 →</span>
-				</a>
-			))
-		}
+	<section
+		class="home-closing"
+		style={`--closing-photo: url("${closingPhoto}")`}
+	>
+		<ul class="sections">
+			{
+				sections.map((item) => {
+					const image = latestImages.get(item.href) ?? undefined;
+
+					return (
+						<li>
+							<a class="section-card" href={withBase(item.href)}>
+								<div class="card-media">
+									{image ? (
+										<Image
+											src={image}
+											alt=""
+											width={800}
+											height={450}
+											loading="lazy"
+										/>
+									) : (
+										<div
+											class="card-media-placeholder"
+											aria-hidden="true"
+										>
+											<span>{item.label}</span>
+										</div>
+									)}
+								</div>
+
+								<div class="card-body">
+									<h2>{item.label}</h2>
+									<p>{item.description}</p>
+									<span class="more" aria-hidden="true">進入 →</span>
+								</div>
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
 	</section>
 </BaseLayout>
 
@@ -177,48 +225,178 @@ const sections = NAV_ITEMS.filter((item) => item.description);
 		color: var(--accent);
 	}
 
+	.home-closing {
+		width: 100vw;
+		margin-top: 2.5rem;
+		margin-right: calc(50% - 50vw);
+		margin-bottom: -3em;
+		margin-left: calc(50% - 50vw);
+		padding: clamp(4rem, 8vw, 6.5rem) clamp(1rem, 4vw, 2.5rem)
+			clamp(3rem, 6vw, 4.5rem);
+		background-color: rgb(var(--gray-dark));
+		background-image:
+			linear-gradient(
+				180deg,
+				rgba(7, 12, 22, 0.16),
+				rgba(7, 12, 22, 0.4)
+			),
+			var(--closing-photo);
+		background-repeat: no-repeat;
+		background-size: cover;
+		background-position: 50% 62%;
+		box-sizing: border-box;
+	}
+
 	.sections {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-		gap: 1rem;
-		padding: 2.5rem 0 0;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: clamp(0.9rem, 1.6vw, 1.25rem);
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 0;
+		list-style: none;
+	}
+
+	.sections > li {
+		min-width: 0;
 	}
 
 	.section-card {
 		display: flex;
 		flex-direction: column;
-		gap: 0.35rem;
-		padding: 1.25rem 1.35rem;
-		border: 1px solid rgb(var(--gray-light));
-		border-radius: 12px;
+		height: 100%;
+		overflow: hidden;
+		border: 1px solid
+			color-mix(in srgb, var(--text-primary) 14%, transparent);
+		border-radius: 14px;
+		background: color-mix(in srgb, var(--surface-bg) 86%, transparent);
+		box-shadow: 0 12px 32px rgba(4, 9, 18, 0.2);
+		-webkit-backdrop-filter: blur(10px);
+		backdrop-filter: blur(10px);
 		color: inherit;
 		text-decoration: none;
 		transition:
 			border-color 0.2s ease,
-			transform 0.2s ease;
+			box-shadow 0.25s ease,
+			transform 0.25s ease;
 	}
 
 	.section-card:hover {
-		border-color: rgb(var(--gray));
-		transform: translateY(-2px);
+		border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+		box-shadow: 0 18px 40px rgba(4, 9, 18, 0.28);
+		transform: translateY(-4px);
+	}
+
+	.card-media {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background: rgb(var(--gray-light));
+	}
+
+	.card-media :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border-radius: 0;
+		object-fit: cover;
+		transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.section-card:hover .card-media :global(img) {
+		transform: scale(1.04);
+	}
+
+	.card-media-placeholder {
+		display: grid;
+		place-items: center;
+		width: 100%;
+		height: 100%;
+		background:
+			radial-gradient(
+				circle at 28% 22%,
+				color-mix(in srgb, var(--accent) 20%, transparent),
+				transparent 58%
+			),
+			linear-gradient(135deg, rgb(var(--gray-light)), var(--surface-bg));
+		color: color-mix(in srgb, var(--text-secondary) 62%, transparent);
+		font-size: 1rem;
+		letter-spacing: 0.18em;
+	}
+
+	.card-body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 0.3rem;
+		padding: 0.95rem 1rem 1.05rem;
 	}
 
 	.section-card h2 {
 		margin: 0;
-		font-size: 1.05rem;
+		font-size: 1rem;
+		letter-spacing: 0.04em;
+		transition: color 0.2s ease;
+	}
+
+	.section-card:hover h2 {
+		color: var(--accent);
 	}
 
 	.section-card p {
 		margin: 0;
 		color: var(--text-secondary);
-		font-size: 0.88rem;
+		font-size: 0.84rem;
 		line-height: 1.55;
 	}
 
 	.section-card .more {
-		margin-top: 0.6rem;
+		margin-top: auto;
+		padding-top: 0.45rem;
 		color: var(--accent);
-		font-size: 0.8rem;
+		font-size: 0.78rem;
+	}
+
+	@media (max-width: 1080px) {
+		.sections {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 860px) {
+		.sections {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 720px) {
+		.home-closing {
+			margin-bottom: -1em;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.home-closing {
+			padding: 3.5rem 1rem 2.75rem;
+			background-position: 68% 62%;
+		}
+
+		.sections {
+			grid-template-columns: 1fr;
+		}
+
+		.section-card {
+			flex-direction: row;
+			align-items: center;
+		}
+
+		.card-media {
+			flex: 0 0 44%;
+		}
+
+		.card-body {
+			padding: 0.8rem 0.9rem;
+		}
 	}
 
 	@media (max-width: 620px) {
@@ -229,5 +407,27 @@ const sections = NAV_ITEMS.filter((item) => item.description);
 		.latest .date {
 			grid-row: auto;
 		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.section-card,
+		.card-media :global(img),
+		.section-card h2 {
+			transition: none;
+		}
+
+		.section-card:hover {
+			transform: none;
+		}
+
+		.section-card:hover .card-media :global(img) {
+			transform: none;
+		}
+	}
+</style>
+
+<style is:global>
+	body:has(.home-closing) {
+		overflow-x: clip;
 	}
 </style>
