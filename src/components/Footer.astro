@@ -4,73 +4,672 @@ import { withBase } from "../lib/url";
 import Icon from "./Icon.astro";
 
 const year = new Date().getFullYear();
+const inscription = "人生のすべては時間で測ることはできない。";
 ---
 
-<footer>
-	<div class="inner">
-		<p class="copy">© {year} {SITE_AUTHOR}</p>
-		<p class="note">{SITE_TITLE} · 以 Astro 構建，內容只發布在這裡。</p>
-		<ul class="social">
-			{
-				SOCIAL_LINKS.map((link) => {
-					const external = link.href.startsWith("http");
+<footer class="site-footer" data-site-footer>
+	<div class="stage" data-footer-stage>
+		<canvas class="particles" data-footer-particles aria-hidden="true"></canvas>
 
-					return (
-						<li>
-							<a
-								href={external ? link.href : withBase(link.href)}
-								target={external ? "_blank" : undefined}
-								rel={external ? "noopener noreferrer me" : undefined}
-							>
-								<Icon name={link.icon} />
-								<span>{link.label}</span>
-							</a>
-						</li>
-					);
-				})
-			}
-		</ul>
+		<div class="stage-inner">
+			<p class="inscription">{inscription}</p>
+			<p class="site-name">{SITE_TITLE}</p>
+		</div>
+	</div>
+
+	<div class="footer-inner">
+		<nav class="social-nav" aria-label="社群連結">
+			<ul class="social">
+				{
+					SOCIAL_LINKS.map((link) => {
+						const external = link.href.startsWith("http");
+
+						return (
+							<li>
+								<a
+									href={external ? link.href : withBase(link.href)}
+									target={external ? "_blank" : undefined}
+									rel={external ? "noopener noreferrer me" : undefined}
+								>
+									<Icon name={link.icon} />
+									<span>{link.label}</span>
+									<span class="arrow" aria-hidden="true">→</span>
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
+		</nav>
+
+		<hr class="divider" />
+
+		<p class="copyright">© {year} {SITE_AUTHOR}</p>
 	</div>
 </footer>
 
+<script>
+	const FOOTER_SELECTOR = "[data-site-footer]";
+	const STAGE_SELECTOR = "[data-footer-stage]";
+	const CANVAS_SELECTOR = "[data-footer-particles]";
+	const COMPACT_QUERY = "(max-width: 720px), (pointer: coarse)";
+	const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+	const DESKTOP_PARTICLES = 30;
+	const MOBILE_PARTICLES = 12;
+
+	let activeFooter = null;
+	let disposeCurrent = null;
+
+	function teardownFooterFx() {
+		if (disposeCurrent) {
+			disposeCurrent();
+			disposeCurrent = null;
+		}
+
+		activeFooter = null;
+	}
+
+	function initFooterFx() {
+		const footer = document.querySelector(FOOTER_SELECTOR);
+
+		if (!footer) {
+			teardownFooterFx();
+			return;
+		}
+
+		if (footer === activeFooter && disposeCurrent) {
+			return;
+		}
+
+		teardownFooterFx();
+		activeFooter = footer;
+		disposeCurrent = setupFooterFx(footer);
+	}
+
+	function setupFooterFx(footer) {
+		const stage = footer.querySelector(STAGE_SELECTOR);
+		const canvas = footer.querySelector(CANVAS_SELECTOR);
+
+		if (
+			!(stage instanceof HTMLElement) ||
+			!(canvas instanceof HTMLCanvasElement)
+		) {
+			return () => {};
+		}
+
+		const context = canvas.getContext("2d");
+
+		if (!context) {
+			return () => {};
+		}
+
+		const motionQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+		const compactQuery = window.matchMedia(COMPACT_QUERY);
+
+		let width = 0;
+		let height = 0;
+		let pixelRatio = 1;
+		let particles = [];
+		let frameId = 0;
+		let lastFrame = 0;
+		let running = false;
+		let inView = false;
+		let reduced = motionQuery.matches;
+		let disposed = false;
+
+		const random = (min, max) => min + Math.random() * (max - min);
+
+		function particleCount() {
+			return compactQuery.matches ? MOBILE_PARTICLES : DESKTOP_PARTICLES;
+		}
+
+		function makeParticle() {
+			return {
+				x: random(0, width),
+				y: random(0, height),
+				vx: random(-2.2, 2.2),
+				vy: random(-1.4, 1.4),
+				wander: random(0.4, 1.3),
+				wanderSpeed: random(0.16, 0.48),
+				wanderPhase: random(0, Math.PI * 2),
+				radius: random(0.5, 1),
+				opacity: random(0.18, 0.5),
+				twinkleSpeed: random(0.22, 0.6),
+				twinklePhase: random(0, Math.PI * 2),
+				color:
+					Math.random() < 0.5
+						? "216, 188, 120"
+						: "240, 221, 168",
+				sparkle: false,
+				sparkleStart: 0,
+				sparkleNext: 0,
+				sparkleDuration: random(0.6, 1.1),
+			};
+		}
+
+		function seedParticles() {
+			const now = performance.now();
+
+			particles = Array.from({ length: particleCount() }, () => {
+				const particle = makeParticle();
+
+				particle.sparkleNext = now + random(2500, 14000);
+				return particle;
+			});
+		}
+
+		function resizeCanvas() {
+			const rect = stage.getBoundingClientRect();
+			const nextWidth = Math.max(1, rect.width);
+			const nextHeight = Math.max(1, rect.height);
+			const nextRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+			if (
+				nextWidth === width &&
+				nextHeight === height &&
+				nextRatio === pixelRatio
+			) {
+				return;
+			}
+
+			width = nextWidth;
+			height = nextHeight;
+			pixelRatio = nextRatio;
+			canvas.width = Math.round(width * pixelRatio);
+			canvas.height = Math.round(height * pixelRatio);
+			context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+			for (const particle of particles) {
+				particle.x = Math.min(Math.max(particle.x, 0), width);
+				particle.y = Math.min(Math.max(particle.y, 0), height);
+			}
+		}
+
+		function step(now, delta) {
+			for (const particle of particles) {
+				const angle =
+					particle.wanderPhase +
+					now * 0.001 * particle.wanderSpeed;
+
+				particle.x +=
+					(particle.vx + Math.cos(angle) * particle.wander) *
+					delta;
+				particle.y +=
+					(particle.vy +
+						Math.sin(angle * 0.8 + particle.wanderPhase) *
+							particle.wander *
+							0.7) *
+					delta;
+
+				const margin = 24;
+
+				if (particle.x < -margin) particle.x = width + margin;
+				else if (particle.x > width + margin) particle.x = -margin;
+
+				if (particle.y < -margin) particle.y = height + margin;
+				else if (particle.y > height + margin) particle.y = -margin;
+
+				if (!particle.sparkle && now >= particle.sparkleNext) {
+					particle.sparkle = true;
+					particle.sparkleStart = now;
+				}
+
+				if (
+					particle.sparkle &&
+					now - particle.sparkleStart >=
+						particle.sparkleDuration * 1000
+				) {
+					particle.sparkle = false;
+					particle.sparkleNext = now + random(7000, 16000);
+				}
+			}
+		}
+
+		function draw(now) {
+			context.clearRect(0, 0, width, height);
+
+			for (const particle of particles) {
+				let opacity =
+					particle.opacity +
+					Math.sin(
+						now * 0.001 * particle.twinkleSpeed +
+							particle.twinklePhase,
+					) *
+						0.12;
+
+				let sparkle = 0;
+
+				if (particle.sparkle) {
+					const progress =
+						(now - particle.sparkleStart) /
+						(particle.sparkleDuration * 1000);
+
+					if (progress >= 0 && progress <= 1) {
+						sparkle = Math.sin(Math.PI * progress);
+						opacity += sparkle * 0.18;
+					}
+				}
+
+				opacity = Math.min(0.65, Math.max(0.15, opacity));
+
+				const radius = particle.radius * (1 + sparkle * 0.35);
+
+				context.beginPath();
+				context.fillStyle = `rgba(${particle.color}, ${opacity.toFixed(3)})`;
+				context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
+				context.fill();
+
+				if (sparkle > 0.05) {
+					const arm = radius * (2 + sparkle * 2.4);
+
+					context.strokeStyle = `rgba(${particle.color}, ${(opacity * sparkle * 0.7).toFixed(3)})`;
+					context.lineWidth = 0.6;
+					context.beginPath();
+					context.moveTo(particle.x - arm, particle.y);
+					context.lineTo(particle.x + arm, particle.y);
+					context.moveTo(particle.x, particle.y - arm);
+					context.lineTo(particle.x, particle.y + arm);
+					context.stroke();
+				}
+			}
+		}
+
+		function frame(now) {
+			frameId = 0;
+
+			if (!running || disposed) {
+				return;
+			}
+
+			const delta = lastFrame
+				? Math.min((now - lastFrame) / 1000, 0.05)
+				: 0;
+			lastFrame = now;
+
+			step(now, delta);
+			draw(now);
+
+			frameId = requestAnimationFrame(frame);
+		}
+
+		function start() {
+			if (
+				running ||
+				disposed ||
+				reduced ||
+				!inView ||
+				document.visibilityState === "hidden"
+			) {
+				return;
+			}
+
+			running = true;
+			lastFrame = 0;
+			frameId = requestAnimationFrame(frame);
+		}
+
+		function stop() {
+			running = false;
+			lastFrame = 0;
+
+			if (frameId) {
+				cancelAnimationFrame(frameId);
+				frameId = 0;
+			}
+		}
+
+		function handleMotionChange() {
+			reduced = motionQuery.matches;
+
+			if (reduced) {
+				stop();
+				context.clearRect(0, 0, width, height);
+			} else {
+				start();
+			}
+		}
+
+		function handleVisibilityChange() {
+			if (document.visibilityState === "hidden") {
+				stop();
+			} else {
+				start();
+			}
+		}
+
+		function handleCompactChange() {
+			resizeCanvas();
+			seedParticles();
+		}
+
+		const resizeObserver = new ResizeObserver(() => {
+			if (disposed) return;
+			resizeCanvas();
+		});
+		resizeObserver.observe(stage);
+
+		let intersectionObserver = null;
+
+		if ("IntersectionObserver" in window) {
+			intersectionObserver = new IntersectionObserver(
+				(entries) => {
+					const entry = entries[entries.length - 1];
+
+					inView = entry.isIntersecting;
+					footer.classList.toggle("is-offscreen", !inView);
+
+					if (inView) {
+						start();
+					} else {
+						stop();
+					}
+				},
+				{ threshold: 0 },
+			);
+			intersectionObserver.observe(footer);
+		} else {
+			inView = true;
+			start();
+		}
+
+		motionQuery.addEventListener("change", handleMotionChange);
+		compactQuery.addEventListener("change", handleCompactChange);
+		document.addEventListener("visibilitychange", handleVisibilityChange);
+
+		resizeCanvas();
+		seedParticles();
+
+		return () => {
+			if (disposed) return;
+
+			disposed = true;
+			stop();
+			resizeObserver.disconnect();
+			intersectionObserver?.disconnect();
+			motionQuery.removeEventListener("change", handleMotionChange);
+			compactQuery.removeEventListener("change", handleCompactChange);
+			document.removeEventListener(
+				"visibilitychange",
+				handleVisibilityChange,
+			);
+			footer.classList.remove("is-offscreen");
+			particles = [];
+			context.clearRect(0, 0, width, height);
+			canvas.width = 0;
+			canvas.height = 0;
+		};
+	}
+
+	if (!("__okuimeFooterFxBooted" in window)) {
+		Object.defineProperty(window, "__okuimeFooterFxBooted", {
+			value: true,
+		});
+
+		document.addEventListener("astro:page-load", initFooterFx);
+		document.addEventListener("astro:before-swap", teardownFooterFx);
+		window.addEventListener("pagehide", teardownFooterFx);
+		window.addEventListener("pageshow", initFooterFx);
+
+		initFooterFx();
+	}
+</script>
+
 <style>
-	footer {
-		border-top: 1px solid rgb(var(--gray-light));
-		padding: 2.5rem 1.5rem 6rem;
-		color: rgb(var(--gray));
-		font-size: 0.85rem;
+	.site-footer {
+		--footer-charcoal: #171a16;
+		--footer-gold: #d8bc78;
+		--footer-gold-light: #f0dda8;
+		--footer-gold-dark: #a98a50;
+		--footer-acid: #efff00;
+
+		position: relative;
+		isolation: isolate;
+		overflow-x: clip;
+		padding: 0 0 7rem;
+		background-color: var(--footer-charcoal);
+		background-image: radial-gradient(
+			ellipse 70% 60% at 50% 32%,
+			rgba(216, 188, 120, 0.075),
+			transparent 70%
+		);
+		color: var(--footer-gold);
+		font-family: "Zen Old Mincho", serif;
+		font-style: normal;
+		font-weight: 400;
+		letter-spacing: 0.5px;
+		line-height: 1.7;
 		text-align: center;
 	}
 
-	.inner {
+	.stage {
+		position: relative;
+		padding: clamp(4.5rem, 8vw, 6.75rem) 1.5rem
+			clamp(2.75rem, 5vw, 4rem);
+	}
+
+	.particles {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		display: block;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+	}
+
+	.stage-inner {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.35rem;
+		gap: clamp(0.85rem, 1.8vw, 1.3rem);
 	}
 
-	.copy,
-	.note {
+	.inscription {
+		display: inline-block;
+		max-width: 100%;
+		margin: 0;
+		color: var(--footer-gold);
+		font-size: clamp(32px, 3.6vw, 42px);
+		font-weight: 400;
+		line-height: 1.5;
+		letter-spacing: 0.5px;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+
+	@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+		.inscription {
+			background-image: linear-gradient(
+				100deg,
+				var(--footer-gold) 0%,
+				var(--footer-gold-dark) 33.33%,
+				var(--footer-gold) 42%,
+				var(--footer-gold-light) 50%,
+				var(--footer-gold) 58%,
+				var(--footer-gold) 66.67%,
+				var(--footer-gold-dark) 100%
+			);
+			background-size: 300% 100%;
+			background-position: 0% 50%;
+			-webkit-background-clip: text;
+			background-clip: text;
+			-webkit-text-fill-color: transparent;
+			animation: footer-shimmer 22s ease-in-out infinite;
+		}
+	}
+
+	.site-footer.is-offscreen .inscription {
+		animation-play-state: paused;
+	}
+
+	@keyframes footer-shimmer {
+		0%,
+		76% {
+			background-position: 0% 50%;
+		}
+
+		90%,
+		100% {
+			background-position: 100% 50%;
+		}
+	}
+
+	.site-name {
+		margin: 0;
+		color: rgba(216, 188, 120, 0.82);
+		font-size: clamp(13px, 1.3vw, 15px);
+		line-height: 1.5;
+		letter-spacing: 0.5px;
+	}
+
+	.footer-inner {
+		width: 100%;
+		max-width: 1120px;
+		margin: 0 auto;
+		padding: 0 1.5rem;
+		box-sizing: border-box;
+	}
+
+	.social-nav {
 		margin: 0;
 	}
 
 	.social {
 		display: flex;
-		gap: 1.25rem;
-		margin: 0.75rem 0 0;
+		justify-content: center;
+		align-items: center;
+		flex-wrap: nowrap;
+		gap: clamp(1.75rem, 4vw, 2.75rem);
+		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+
+	.social li {
+		margin: 0;
 	}
 
 	.social a {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.4rem;
-		color: rgb(var(--gray));
+		gap: 0.5rem;
+		padding: 0.3rem 0;
+		color: var(--footer-gold);
+		font-size: clamp(14px, 1.35vw, 16px);
+		line-height: 1.2;
+		letter-spacing: 0.5px;
 		text-decoration: none;
+		transition: color 0.25s ease;
 	}
 
-	.social a:hover {
-		color: var(--text-primary);
+	.social a svg {
+		flex: none;
+	}
+
+	.social a .arrow {
+		display: inline-block;
+		font-size: 0.85em;
+		line-height: 1;
+		opacity: 0.55;
+		transition:
+			transform 0.25s ease,
+			opacity 0.25s ease;
+	}
+
+	.social a:hover,
+	.social a:focus-visible {
+		color: var(--footer-acid);
+	}
+
+	.social a:hover .arrow,
+	.social a:focus-visible .arrow {
+		opacity: 1;
+		transform: translateX(3px);
+	}
+
+	.site-footer a:focus-visible {
+		outline: 2px solid var(--footer-acid);
+		outline-offset: 4px;
+	}
+
+	.divider {
+		height: 1px;
+		margin: clamp(2rem, 4vw, 2.75rem) 0 1.05rem;
+		border: 0;
+		background: linear-gradient(
+			90deg,
+			transparent,
+			rgba(216, 188, 120, 0.26) 20%,
+			rgba(216, 188, 120, 0.26) 80%,
+			transparent
+		);
+	}
+
+	.copyright {
+		margin: 0;
+		color: rgba(216, 188, 120, 0.55);
+		font-size: 0.75rem;
+		line-height: 1.6;
+		letter-spacing: 0.5px;
+		text-align: right;
+	}
+
+	@media (max-width: 720px) {
+		.site-footer {
+			padding-bottom: 6.5rem;
+		}
+
+		.stage {
+			padding: 3.5rem 1.25rem 2.25rem;
+		}
+
+		.inscription {
+			font-size: clamp(21px, 5.8vw, 28px);
+			line-height: 1.6;
+		}
+
+		.site-name {
+			font-size: 12.5px;
+		}
+
+		.footer-inner {
+			padding: 0 1.25rem;
+		}
+
+		.social {
+			gap: 1.6rem;
+		}
+
+		.social a {
+			font-size: 14px;
+		}
+
+		.divider {
+			margin: 1.75rem 0 0.9rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.particles {
+			display: none;
+		}
+
+		.inscription {
+			animation: none;
+			background-position: 0% 50%;
+		}
+
+		.social a,
+		.social a .arrow {
+			transition: none;
+		}
+
+		.social a:hover .arrow,
+		.social a:focus-visible .arrow {
+			transform: none;
+		}
 	}
 </style>
