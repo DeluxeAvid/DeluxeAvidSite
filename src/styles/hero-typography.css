@@ -1,0 +1,155 @@
+/*
+  Hero Typography prototype — page-local layout only.
+  The General Sans faces and two-line title styles come from HeroTitle.astro.
+*/
+
+/*
+  The shared layout constrains main to 720/960px. Only the prototype page
+  opts out, and only while it contains this hero.
+*/
+main:has(> .hero-prototype) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hero-prototype {
+  --hero-ink: var(--text-primary);
+  --hero-muted: var(--text-secondary);
+  --hero-rule: rgb(var(--gray-light));
+  --hero-canvas: var(--page-bg);
+  --hero-size: clamp(3rem, 7.52vw, 108.27px);
+  --hero-leading: 1;
+  --hero-title-padding: clamp(2.75rem, 7vh, 5.5rem) 0.08em
+    clamp(2.5rem, 6vh, 4.75rem) 0;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: clamp(36rem, calc(100svh - 4rem), 58rem);
+  padding: clamp(2rem, 4.5vw, 4rem) clamp(1.25rem, 4vw, 4rem)
+    clamp(6.75rem, 12vh, 8.5rem);
+  border-bottom: 1px solid var(--hero-rule);
+  background: var(--hero-canvas);
+  color: var(--hero-ink);
+  overflow-x: clip;
+}
+
+.hero-prototype,
+.hero-prototype *,
+.hero-prototype *::before,
+.hero-prototype *::after {
+  box-sizing: border-box;
+}
+
+.hero-prototype__inner {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  width: min(100%, 82.5rem);
+  margin-inline: auto;
+}
+
+.hero-prototype__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding-bottom: clamp(0.8rem, 1.5vw, 1rem);
+  border-bottom: 1px solid var(--hero-rule);
+  font-family: var(--font-atkinson);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-prototype__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  margin: 0;
+  color: var(--hero-ink);
+}
+
+.hero-prototype__eyebrow::before {
+  content: "";
+  width: 0.46em;
+  height: 0.46em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero-prototype__index {
+  margin: 0;
+  color: var(--hero-muted);
+}
+
+.hero-prototype__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 2rem;
+  max-width: 46rem;
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--hero-rule);
+  color: var(--hero-muted);
+  font-family: var(--font-atkinson);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.hero-prototype__meta p {
+  margin: 0;
+}
+
+.hero-prototype__spec {
+  white-space: nowrap;
+}
+
+/*
+  The site header wraps onto two rows at 860px, so the hero does not need to
+  claim a full viewport there. The larger bottom padding also keeps the fixed
+  Spotify bar clear of the prototype note on small screens.
+*/
+@media (max-width: 860px) {
+  .hero-prototype {
+    min-height: calc(100svh - 7rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-prototype {
+    min-height: auto;
+    padding-top: 2.5rem;
+    padding-bottom: 7.5rem;
+    --hero-title-padding: 3.5rem 0.08em 3.25rem 0;
+  }
+
+  .hero-prototype__kicker {
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
+  }
+
+  .hero-prototype__meta {
+    font-size: 0.68rem;
+  }
+
+  .hero-prototype__spec {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-prototype__index {
+    display: none;
+  }
+}

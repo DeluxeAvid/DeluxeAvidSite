@@ -1,0 +1,265 @@
+{
+  "measurements": {
+    "fontChecks": {
+      "light": true,
+      "italic": true
+    },
+    "samples": {
+      "light": {
+        "text": "A divergent place",
+        "referenceSize": 108.27,
+        "referenceWidth": 764.61,
+        "widths": {
+          "72": 508.47,
+          "76": 536.72,
+          "80": 564.97,
+          "84": 593.22,
+          "88": 621.47,
+          "92": 649.72,
+          "96": 677.95,
+          "100": 706.2,
+          "104": 734.45,
+          "108.27": 764.61
+        },
+        "maxSizeFor": {
+          "1200": 169.92,
+          "1240": 175.59,
+          "1280": 181.25,
+          "1320": 186.91,
+          "1360": 192.58,
+          "1380": 195.41,
+          "1400": 198.24
+        }
+      },
+      "italic": {
+        "text": "To explore and perceive the world.",
+        "referenceSize": 108.27,
+        "referenceWidth": 1491.11,
+        "widths": {
+          "72": 991.59,
+          "76": 1046.69,
+          "80": 1101.77,
+          "84": 1156.86,
+          "88": 1211.94,
+          "92": 1267.03,
+          "96": 1322.13,
+          "100": 1377.2,
+          "104": 1432.3,
+          "108.27": 1491.11
+        },
+        "maxSizeFor": {
+          "1200": 87.13,
+          "1240": 90.04,
+          "1280": 92.94,
+          "1320": 95.85,
+          "1360": 98.75,
+          "1380": 100.2,
+          "1400": 101.65
+        }
+      }
+    }
+  },
+  "baseline": [
+    {
+      "name": "desktop",
+      "viewport": "1440x900",
+      "top": "home-before-desktop-top.png",
+      "full": "home-before-desktop-full.png",
+      "fullDimensions": {
+        "width": 1440,
+        "height": 1783
+      }
+    },
+    {
+      "name": "tablet",
+      "viewport": "834x1112",
+      "top": "home-before-tablet-top.png",
+      "full": "home-before-tablet-full.png",
+      "fullDimensions": {
+        "width": 834,
+        "height": 2425
+      }
+    },
+    {
+      "name": "mobile",
+      "viewport": "390x844",
+      "top": "home-before-mobile-top.png",
+      "full": "home-before-mobile-full.png",
+      "fullDimensions": {
+        "width": 390,
+        "height": 2117
+      }
+    }
+  ],
+  "homeSummary": {
+    "header": {
+      "top": 0,
+      "left": 0,
+      "right": 1440,
+      "bottom": 65,
+      "width": 1440,
+      "height": 65
+    },
+    "main": {
+      "top": 65,
+      "left": 360,
+      "right": 1080,
+      "bottom": 1277.73,
+      "width": 720,
+      "height": 1212.73
+    },
+    "sections": [
+      {
+        "index": 0,
+        "className": "intro",
+        "rect": {
+          "top": 125,
+          "left": 380,
+          "right": 1060,
+          "bottom": 366.48,
+          "width": 680,
+          "height": 241.48
+        },
+        "headings": [
+          {
+            "tag": "H1",
+            "text": "Welcome to Dystopia"
+          }
+        ],
+        "links": [
+          {
+            "text": "關於這個站",
+            "href": "/DeluxeAvidSite/about"
+          },
+          {
+            "text": "訂閱 RSS",
+            "href": "/DeluxeAvidSite/rss.xml"
+          }
+        ],
+        "imageCount": 0
+      },
+      {
+        "index": 1,
+        "className": "latest",
+        "rect": {
+          "top": 366.48,
+          "left": 380,
+          "right": 1060,
+          "bottom": 813.03,
+          "width": 680,
+          "height": 446.55
+        },
+        "headings": [
+          {
+            "tag": "H2",
+            "text": "最近"
+          }
+        ],
+        "links": [
+          {
+            "text": "全部文章",
+            "href": "/DeluxeAvidSite/blog"
+          },
+          {
+            "text": "2026年12月11日「陝」還是「陜」陝西人有注意過這個問題嗎？",
+            "href": "/DeluxeAvidSite/blog/shan-hai-shi-xia"
+          },
+          {
+            "text": "2026年11月27日完整解說2011版俄羅斯國家形象宣傳片多年前看過的一個宣傳片，再看別有一番風味",
+            "href": "/DeluxeAvidSite/blog/wan-zheng-jie-shuo-2011-ban-e-luo-si-guo-jia-xing-xiang-xuan-chuan-pian"
+          },
+          {
+            "text": "2026年11月20日丑丑鱼的快捷刷法很有意思的一个抓法，特此整理。",
+            "href": "/DeluxeAvidSite/blog/chou-chou-yu-de-kuai-jie-shua-fa"
+          },
+          {
+            "text": "2026年6月5日東京車站的一點思考清晨看到的一張圖片，竟引起我的一絲漣漪。",
+            "href": "/DeluxeAvidSite/blog/tokyo-station-thought"
+          }
+        ],
+        "imageCount": 0
+      },
+      {
+        "index": 2,
+        "className": "home-closing",
+        "rect": {
+          "top": 853.03,
+          "left": 0,
+          "right": 1440,
+          "bottom": 1277.73,
+          "width": 1440,
+          "height": 424.7
+        },
+        "headings": [
+          {
+            "tag": "H2",
+            "text": "博客"
+          },
+          {
+            "tag": "H2",
+            "text": "隨筆"
+          },
+          {
+            "tag": "H2",
+            "text": "展示"
+          },
+          {
+            "tag": "H2",
+            "text": "專題"
+          },
+          {
+            "tag": "H2",
+            "text": "關於"
+          }
+        ],
+        "links": [
+          {
+            "text": "博客遊戲評論、體驗與各類正式文章。進入 →",
+            "href": "/DeluxeAvidSite/blog"
+          },
+          {
+            "text": "隨筆日常觀察、生活記錄與較短的思考。進入 →",
+            "href": "/DeluxeAvidSite/essays"
+          },
+          {
+            "text": "展示展示收藏、作品與資料的整理。進入 →",
+            "href": "/DeluxeAvidSite/showcase"
+          },
+          {
+            "text": "專題專題長期企劃、研究與持續跟進的內容。進入 →",
+            "href": "/DeluxeAvidSite/projects"
+          },
+          {
+            "text": "關於關於關於這個站與寫它的人。進入 →",
+            "href": "/DeluxeAvidSite/about"
+          }
+        ],
+        "imageCount": 2
+      }
+    ],
+    "latestItems": 4,
+    "cards": 5,
+    "musicPlayer": {
+      "top": 816,
+      "left": 1016,
+      "right": 1416,
+      "bottom": 876,
+      "width": 400,
+      "height": 60
+    },
+    "footer": {
+      "top": 1277.73,
+      "left": 0,
+      "right": 1440,
+      "bottom": 1783.02,
+      "width": 1440,
+      "height": 505.28
+    },
+    "documentHeight": 1783,
+    "scrollWidth": 1440,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  }
+}

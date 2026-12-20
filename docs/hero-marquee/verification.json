@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-21",
+  "page": "/",
+  "browser": "Chrome 159.0.8154.59 headless",
+  "build": "npm run build (23 pages)",
+  "checks": {
+    "horizontalOverflow": "none at 320-2560px",
+    "imageOrder": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    "trackCopies": 2,
+    "totalSlides": 26,
+    "uniqueImages": 13,
+    "eagerElements": 8,
+    "lazyElements": 18,
+    "copiesEqual": true,
+    "uniformGap": true,
+    "seamlessLoopGeometry": true,
+    "motionDirection": "left to right",
+    "singleH1": true,
+    "sectionOrder": ["home-hero", "intro", "latest", "home-closing"],
+    "navbar": { "present": true, "links": 6 },
+    "otherHomeSectionsPresent": true,
+    "heroClientScript": false,
+    "marqueeAriaHidden": true,
+    "fontsLoaded": {
+      "generalSansLight": "300 normal",
+      "generalSansMediumItalic": "500 italic"
+    },
+    "reducedMotion": {
+      "animationName": "none",
+      "transform": "none",
+      "cloneSlidesHidden": true
+    },
+    "darkTheme": {
+      "titleColor": "rgb(235, 239, 247)",
+      "pageBackground": "#171a21"
+    }
+  },
+  "viewports": [
+    {
+      "name": "desktop-1440",
+      "viewport": "1440x900",
+      "heroHeight": 660,
+      "titleFontSize": "95.76px",
+      "titleLines": "1/1",
+      "bandHeight": 432,
+      "titleBandOverlap": 67.03,
+      "visibleSlides": 5,
+      "animationDuration": "80s"
+    },
+    {
+      "name": "desktop-1680",
+      "viewport": "1680x1000",
+      "heroHeight": 687.75,
+      "titleFontSize": "108.27px",
+      "titleLines": "1/1",
+      "bandHeight": 432,
+      "titleBandOverlap": 75.78,
+      "visibleSlides": 6,
+      "animationDuration": "80s"
+    },
+    {
+      "name": "desktop-1920",
+      "viewport": "1920x1000",
+      "heroHeight": 687.75,
+      "titleFontSize": "108.27px",
+      "titleLines": "1/1",
+      "bandHeight": 432,
+      "titleBandOverlap": 75.78,
+      "visibleSlides": 7,
+      "animationDuration": "80s"
+    },
+    {
+      "name": "desktop-2560",
+      "viewport": "2560x1000",
+      "heroHeight": 687.75,
+      "titleFontSize": "108.27px",
+      "titleLines": "1/1",
+      "bandHeight": 432,
+      "titleBandOverlap": 75.78,
+      "visibleSlides": 9,
+      "animationDuration": "80s"
+    },
+    {
+      "name": "laptop-1280",
+      "viewport": "1280x800",
+      "heroHeight": 586.67,
+      "titleFontSize": "85.12px",
+      "titleLines": "1/1",
+      "bandHeight": 384,
+      "titleBandOverlap": 59.58,
+      "visibleSlides": 5,
+      "animationDuration": "80s"
+    },
+    {
+      "name": "laptop-1024",
+      "viewport": "1024x768",
+      "heroHeight": 484.03,
+      "titleFontSize": "68.096px",
+      "titleLines": "1/1",
+      "bandHeight": 307.19,
+      "titleBandOverlap": 47.66,
+      "visibleSlides": 5,
+      "animationDuration": "80s"
+    },
+    {
+      "name": "tablet-834",
+      "viewport": "834x1112",
+      "heroHeight": 504,
+      "titleFontSize": "55.461px",
+      "titleLines": "1/1",
+      "bandHeight": 304,
+      "titleBandOverlap": 38.81,
+      "visibleSlides": 4,
+      "animationDuration": "80s"
+    },
+    {
+      "name": "tablet-768",
+      "viewport": "768x1000",
+      "heroHeight": 485.41,
+      "titleFontSize": "51.072px",
+      "titleLines": "1/1",
+      "bandHeight": 304,
+      "titleBandOverlap": 35.75,
+      "visibleSlides": 4,
+      "animationDuration": "80s"
+    },
+    {
+      "name": "mobile-720",
+      "viewport": "720x844",
+      "heroHeight": 463.81,
+      "titleFontSize": "47.88px",
+      "titleLines": "1/1",
+      "bandHeight": 320,
+      "titleBandOverlap": 23.94,
+      "visibleSlides": 4,
+      "animationDuration": "60s"
+    },
+    {
+      "name": "mobile-640",
+      "viewport": "640x844",
+      "heroHeight": 502,
+      "titleFontSize": "44px",
+      "titleLines": "1/2",
+      "bandHeight": 320,
+      "titleBandOverlap": 22,
+      "visibleSlides": 4,
+      "animationDuration": "60s"
+    },
+    {
+      "name": "mobile-390",
+      "viewport": "390x844",
+      "heroHeight": 502,
+      "titleFontSize": "44px",
+      "titleLines": "1/2",
+      "bandHeight": 320,
+      "titleBandOverlap": 22,
+      "visibleSlides": 2,
+      "animationDuration": "60s"
+    },
+    {
+      "name": "mobile-360",
+      "viewport": "360x844",
+      "heroHeight": 546,
+      "titleFontSize": "44px",
+      "titleLines": "1/3",
+      "bandHeight": 320,
+      "titleBandOverlap": 22,
+      "visibleSlides": 2,
+      "animationDuration": "60s"
+    },
+    {
+      "name": "mobile-320",
+      "viewport": "320x844",
+      "heroHeight": 590,
+      "titleFontSize": "44px",
+      "titleLines": "2/3",
+      "bandHeight": 320,
+      "titleBandOverlap": 22,
+      "visibleSlides": 2,
+      "animationDuration": "60s"
+    }
+  ],
+  "screenshots": {
+    "desktop": "desktop-1440.png",
+    "desktopMidPhase": "desktop-1440-phase-30s.png",
+    "desktopWide": "desktop-1920.png",
+    "tablet": "tablet-834.png",
+    "mobile": "mobile-390.png",
+    "mobileNarrow": "mobile-320.png",
+    "dark": "desktop-dark.png",
+    "reducedMotion": "reduced-motion.png"
+  }
+}

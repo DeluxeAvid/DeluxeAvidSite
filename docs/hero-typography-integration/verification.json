@@ -1,0 +1,1982 @@
+{
+  "url": "http://127.0.0.1:4322/DeluxeAvidSite/",
+  "prototypeUrl": "http://127.0.0.1:4322/DeluxeAvidSite/hero-typography/",
+  "screenshots": [
+    {
+      "name": "desktop",
+      "file": "docs/hero-typography-integration/desktop.png",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "theme": "light"
+    },
+    {
+      "name": "tablet",
+      "file": "docs/hero-typography-integration/tablet.png",
+      "width": 834,
+      "height": 1112,
+      "deviceScaleFactor": 2,
+      "theme": "light"
+    },
+    {
+      "name": "mobile",
+      "file": "docs/hero-typography-integration/mobile.png",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "theme": "light"
+    },
+    {
+      "name": "desktop-dark",
+      "file": "docs/hero-typography-integration/desktop-dark.png",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "theme": "dark"
+    }
+  ],
+  "fullPageScreenshots": [
+    {
+      "name": "desktop",
+      "file": "docs/hero-typography-integration/full-desktop.png",
+      "width": 1440,
+      "height": 2312,
+      "theme": "light"
+    },
+    {
+      "name": "tablet",
+      "file": "docs/hero-typography-integration/full-tablet.png",
+      "width": 834,
+      "height": 3006,
+      "theme": "light"
+    },
+    {
+      "name": "mobile",
+      "file": "docs/hero-typography-integration/full-mobile.png",
+      "width": 390,
+      "height": 2567,
+      "theme": "light"
+    },
+    {
+      "name": "desktop-dark",
+      "file": "docs/hero-typography-integration/full-desktop-dark.png",
+      "width": 1440,
+      "height": 2312,
+      "theme": "dark"
+    }
+  ],
+  "results": {
+    "desktop": {
+      "theme": "light",
+      "appliedTheme": "light",
+      "platformFonts": {
+        "light": [
+          {
+            "familyName": "General Sans Light",
+            "postScriptName": "GeneralSans-Light",
+            "isCustomFont": true,
+            "glyphCount": 17
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "General Sans Medium Italic",
+            "postScriptName": "GeneralSans-MediumItalic",
+            "isCustomFont": true,
+            "glyphCount": 34
+          }
+        ]
+      },
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "theme": "light",
+        "header": {
+          "top": 0,
+          "left": 0,
+          "right": 1440,
+          "bottom": 65,
+          "width": 1440,
+          "height": 65
+        },
+        "main": {
+          "top": 65,
+          "left": 360,
+          "right": 1080,
+          "bottom": 1806.69,
+          "width": 720,
+          "height": 1741.69
+        },
+        "body": {
+          "overflowX": "clip",
+          "scrollWidth": 1440,
+          "scrollHeight": 2312,
+          "horizontalOverflow": 0
+        },
+        "sectionOrder": [
+          "home-hero",
+          "intro",
+          "latest",
+          "home-closing"
+        ],
+        "hero": {
+          "top": 65,
+          "left": 0,
+          "right": 1440,
+          "bottom": 677,
+          "width": 1440,
+          "height": 612
+        },
+        "heroRatio": 0.68,
+        "title": {
+          "box": {
+            "top": 270.73,
+            "left": 43.19,
+            "right": 1396.81,
+            "bottom": 462.27,
+            "width": 1353.63,
+            "height": 191.53
+          },
+          "textBox": {
+            "top": 257.73,
+            "left": 43.19,
+            "right": 1362,
+            "bottom": 473.5
+          },
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "95.76px",
+            "lineHeight": "95.76px",
+            "color": "rgb(15, 18, 25)",
+            "textAlign": "left"
+          }
+        },
+        "lines": {
+          "light": {
+            "box": {
+              "top": 270.73,
+              "left": 43.19,
+              "right": 1396.81,
+              "bottom": 366.5,
+              "width": 1353.63,
+              "height": 95.77
+            },
+            "textRects": [
+              {
+                "top": 257.73,
+                "left": 43.19,
+                "right": 719.45,
+                "bottom": 377.73,
+                "width": 676.27,
+                "height": 120
+              }
+            ],
+            "lineCount": 1,
+            "computed": {
+              "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+              "fontSize": "95.76px",
+              "fontWeight": "300",
+              "fontStyle": "normal",
+              "lineHeight": "95.76px",
+              "letterSpacing": "-3.3516px",
+              "color": "rgb(15, 18, 25)",
+              "webkitFontSmoothing": "antialiased"
+            }
+          },
+          "italic": {
+            "box": {
+              "top": 366.5,
+              "left": 43.19,
+              "right": 1396.81,
+              "bottom": 462.27,
+              "width": 1353.63,
+              "height": 95.77
+            },
+            "textRects": [
+              {
+                "top": 353.5,
+                "left": 43.19,
+                "right": 1362,
+                "bottom": 473.5,
+                "width": 1318.81,
+                "height": 120
+              }
+            ],
+            "lineCount": 1,
+            "computed": {
+              "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+              "fontSize": "95.76px",
+              "fontWeight": "500",
+              "fontStyle": "italic",
+              "lineHeight": "95.76px",
+              "letterSpacing": "-3.8304px",
+              "color": "rgb(15, 18, 25)",
+              "webkitFontSmoothing": "antialiased"
+            }
+          }
+        },
+        "intro": {
+          "className": "intro",
+          "box": {
+            "top": 677,
+            "left": 380,
+            "right": 1060,
+            "bottom": 895.44,
+            "width": 680,
+            "height": 218.44
+          },
+          "eyebrow": "Okuime · 個人站",
+          "title": "Welcome to Dystopia",
+          "titleTag": "H2",
+          "lead": "我想我 是壞人 故意不聽懂你的拒絕",
+          "quickLinks": [
+            {
+              "text": "關於這個站",
+              "href": "/DeluxeAvidSite/about"
+            },
+            {
+              "text": "訂閱 RSS",
+              "href": "/DeluxeAvidSite/rss.xml"
+            }
+          ]
+        },
+        "latest": {
+          "box": {
+            "top": 895.44,
+            "left": 380,
+            "right": 1060,
+            "bottom": 1341.98,
+            "width": 680,
+            "height": 446.55
+          },
+          "heading": "最近",
+          "archiveLink": "全部文章",
+          "items": [
+            {
+              "title": "「陝」還是「陜」",
+              "href": "/DeluxeAvidSite/blog/shan-hai-shi-xia",
+              "date": "2026年12月11日",
+              "hasDescription": true
+            },
+            {
+              "title": "完整解說2011版俄羅斯國家形象宣傳片",
+              "href": "/DeluxeAvidSite/blog/wan-zheng-jie-shuo-2011-ban-e-luo-si-guo-jia-xing-xiang-xuan-chuan-pian",
+              "date": "2026年11月27日",
+              "hasDescription": true
+            },
+            {
+              "title": "丑丑鱼的快捷刷法",
+              "href": "/DeluxeAvidSite/blog/chou-chou-yu-de-kuai-jie-shua-fa",
+              "date": "2026年11月20日",
+              "hasDescription": true
+            },
+            {
+              "title": "東京車站的一點思考",
+              "href": "/DeluxeAvidSite/blog/tokyo-station-thought",
+              "date": "2026年6月5日",
+              "hasDescription": true
+            }
+          ]
+        },
+        "closing": {
+          "box": {
+            "top": 1381.98,
+            "left": 0,
+            "right": 1440,
+            "bottom": 1806.69,
+            "width": 1440,
+            "height": 424.7
+          },
+          "cards": [
+            {
+              "label": "博客",
+              "description": "遊戲評論、體驗與各類正式文章。",
+              "href": "/DeluxeAvidSite/blog",
+              "hasMedia": true
+            },
+            {
+              "label": "隨筆",
+              "description": "日常觀察、生活記錄與較短的思考。",
+              "href": "/DeluxeAvidSite/essays",
+              "hasMedia": true
+            },
+            {
+              "label": "展示",
+              "description": "收藏、作品與資料的整理。",
+              "href": "/DeluxeAvidSite/showcase",
+              "hasMedia": true
+            },
+            {
+              "label": "專題",
+              "description": "長期企劃、研究與持續跟進的內容。",
+              "href": "/DeluxeAvidSite/projects",
+              "hasMedia": true
+            },
+            {
+              "label": "關於",
+              "description": "關於這個站與寫它的人。",
+              "href": "/DeluxeAvidSite/about",
+              "hasMedia": true
+            }
+          ],
+          "backgroundImage": true
+        },
+        "footer": {
+          "box": {
+            "top": 1806.69,
+            "left": 0,
+            "right": 1440,
+            "bottom": 2311.97,
+            "width": 1440,
+            "height": 505.28
+          },
+          "present": true,
+          "text": "人生のすべては時間で測ることはできない。Okuime's HomeGitHub→RSS→© 2026 Okuime"
+        },
+        "player": {
+          "box": {
+            "top": 816,
+            "left": 1016,
+            "right": 1416,
+            "bottom": 876,
+            "width": 400,
+            "height": 60
+          },
+          "bar": {
+            "top": 816,
+            "left": 1016,
+            "right": 1416,
+            "bottom": 876,
+            "width": 400,
+            "height": 60
+          },
+          "present": true,
+          "expanded": "false",
+          "panelInert": true,
+          "toggleExpanded": "false"
+        },
+        "headerChecks": {
+          "navItems": [
+            "首頁",
+            "博客",
+            "隨筆",
+            "展示",
+            "專題",
+            "關於"
+          ],
+          "brand": "Okuime's Home",
+          "themeSelectPresent": true
+        },
+        "contentChecks": {
+          "introLeadPresent": true,
+          "latestCount": 4,
+          "cardCount": 5,
+          "closingImageCount": 2,
+          "footerHasInscription": true,
+          "footerHasNote": true,
+          "footerHasSocialLinks": true
+        },
+        "fonts": [
+          {
+            "family": "General Sans",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "General Sans",
+            "weight": "500",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "GS Fallback",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GS Fallback",
+            "weight": "500",
+            "style": "italic",
+            "status": "loaded"
+          }
+        ],
+        "fontChecks": {
+          "light": true,
+          "italic": true
+        },
+        "fontResources": [
+          {
+            "name": "GeneralSans-Light.DM8dOCDz.woff2",
+            "transferSize": 24364,
+            "decodedBodySize": 24064
+          },
+          {
+            "name": "GeneralSans-MediumItalic.C3cYcTzO.woff2",
+            "transferSize": 25684,
+            "decodedBodySize": 25384
+          }
+        ],
+        "checks": {
+          "singleH1": true,
+          "heroTitleIsH1": true,
+          "introTitleIsH2": true,
+          "heroStartsBelowHeader": true,
+          "heroIsFullBleed": true,
+          "titleBelowHeader": true,
+          "titleInsideViewportHorizontally": true,
+          "titleInsideHero": true,
+          "noHorizontalOverflow": true,
+          "titleDoesNotOverlapPlayer": true,
+          "introFollowsHero": true,
+          "latestFollowsIntro": true,
+          "closingFollowsLatest": true,
+          "playerPresent": true,
+          "footerPresent": true
+        }
+      }
+    },
+    "tablet": {
+      "theme": "light",
+      "appliedTheme": "light",
+      "platformFonts": {
+        "light": [
+          {
+            "familyName": "General Sans Light",
+            "postScriptName": "GeneralSans-Light",
+            "isCustomFont": true,
+            "glyphCount": 17
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "General Sans Medium Italic",
+            "postScriptName": "GeneralSans-MediumItalic",
+            "isCustomFont": true,
+            "glyphCount": 34
+          }
+        ]
+      },
+      "metrics": {
+        "viewport": {
+          "width": 834,
+          "height": 1112,
+          "dpr": 2
+        },
+        "theme": "light",
+        "header": {
+          "top": 0,
+          "left": 0,
+          "right": 834,
+          "bottom": 110.56,
+          "width": 834,
+          "height": 110.56
+        },
+        "main": {
+          "top": 110.56,
+          "left": 57,
+          "right": 777,
+          "bottom": 2591.34,
+          "width": 720,
+          "height": 2480.78
+        },
+        "body": {
+          "overflowX": "clip",
+          "scrollWidth": 834,
+          "scrollHeight": 3006,
+          "horizontalOverflow": 0
+        },
+        "sectionOrder": [
+          "home-hero",
+          "intro",
+          "latest",
+          "home-closing"
+        ],
+        "hero": {
+          "top": 110.56,
+          "left": 0,
+          "right": 834,
+          "bottom": 782.56,
+          "width": 834,
+          "height": 672
+        },
+        "heroRatio": 0.6,
+        "title": {
+          "box": {
+            "top": 385.53,
+            "left": 25.02,
+            "right": 808.98,
+            "bottom": 496.47,
+            "width": 783.97,
+            "height": 110.94
+          },
+          "textBox": {
+            "top": 378.53,
+            "left": 25.02,
+            "right": 788.81,
+            "bottom": 503
+          },
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "55.461px",
+            "lineHeight": "55.461px",
+            "color": "rgb(15, 18, 25)",
+            "textAlign": "left"
+          }
+        },
+        "lines": {
+          "light": {
+            "box": {
+              "top": 385.53,
+              "left": 25.02,
+              "right": 808.98,
+              "bottom": 441,
+              "width": 783.97,
+              "height": 55.47
+            },
+            "textRects": [
+              {
+                "top": 378.53,
+                "left": 25.02,
+                "right": 416.69,
+                "bottom": 447.53,
+                "width": 391.67,
+                "height": 69
+              }
+            ],
+            "lineCount": 1,
+            "computed": {
+              "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+              "fontSize": "55.461px",
+              "fontWeight": "300",
+              "fontStyle": "normal",
+              "lineHeight": "55.461px",
+              "letterSpacing": "-1.94113px",
+              "color": "rgb(15, 18, 25)",
+              "webkitFontSmoothing": "antialiased"
+            }
+          },
+          "italic": {
+            "box": {
+              "top": 441,
+              "left": 25.02,
+              "right": 808.98,
+              "bottom": 496.47,
+              "width": 783.97,
+              "height": 55.47
+            },
+            "textRects": [
+              {
+                "top": 434,
+                "left": 25.02,
+                "right": 788.81,
+                "bottom": 503,
+                "width": 763.8,
+                "height": 69
+              }
+            ],
+            "lineCount": 1,
+            "computed": {
+              "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+              "fontSize": "55.461px",
+              "fontWeight": "500",
+              "fontStyle": "italic",
+              "lineHeight": "55.461px",
+              "letterSpacing": "-2.21844px",
+              "color": "rgb(15, 18, 25)",
+              "webkitFontSmoothing": "antialiased"
+            }
+          }
+        },
+        "intro": {
+          "className": "intro",
+          "box": {
+            "top": 782.56,
+            "left": 77,
+            "right": 757,
+            "bottom": 991.41,
+            "width": 680,
+            "height": 208.84
+          },
+          "eyebrow": "Okuime · 個人站",
+          "title": "Welcome to Dystopia",
+          "titleTag": "H2",
+          "lead": "我想我 是壞人 故意不聽懂你的拒絕",
+          "quickLinks": [
+            {
+              "text": "關於這個站",
+              "href": "/DeluxeAvidSite/about"
+            },
+            {
+              "text": "訂閱 RSS",
+              "href": "/DeluxeAvidSite/rss.xml"
+            }
+          ]
+        },
+        "latest": {
+          "box": {
+            "top": 991.41,
+            "left": 77,
+            "right": 757,
+            "bottom": 1437.95,
+            "width": 680,
+            "height": 446.55
+          },
+          "heading": "最近",
+          "archiveLink": "全部文章",
+          "items": [
+            {
+              "title": "「陝」還是「陜」",
+              "href": "/DeluxeAvidSite/blog/shan-hai-shi-xia",
+              "date": "2026年12月11日",
+              "hasDescription": true
+            },
+            {
+              "title": "完整解說2011版俄羅斯國家形象宣傳片",
+              "href": "/DeluxeAvidSite/blog/wan-zheng-jie-shuo-2011-ban-e-luo-si-guo-jia-xing-xiang-xuan-chuan-pian",
+              "date": "2026年11月27日",
+              "hasDescription": true
+            },
+            {
+              "title": "丑丑鱼的快捷刷法",
+              "href": "/DeluxeAvidSite/blog/chou-chou-yu-de-kuai-jie-shua-fa",
+              "date": "2026年11月20日",
+              "hasDescription": true
+            },
+            {
+              "title": "東京車站的一點思考",
+              "href": "/DeluxeAvidSite/blog/tokyo-station-thought",
+              "date": "2026年6月5日",
+              "hasDescription": true
+            }
+          ]
+        },
+        "closing": {
+          "box": {
+            "top": 1477.95,
+            "left": 0,
+            "right": 834,
+            "bottom": 2591.34,
+            "width": 834,
+            "height": 1113.39
+          },
+          "cards": [
+            {
+              "label": "博客",
+              "description": "遊戲評論、體驗與各類正式文章。",
+              "href": "/DeluxeAvidSite/blog",
+              "hasMedia": true
+            },
+            {
+              "label": "隨筆",
+              "description": "日常觀察、生活記錄與較短的思考。",
+              "href": "/DeluxeAvidSite/essays",
+              "hasMedia": true
+            },
+            {
+              "label": "展示",
+              "description": "收藏、作品與資料的整理。",
+              "href": "/DeluxeAvidSite/showcase",
+              "hasMedia": true
+            },
+            {
+              "label": "專題",
+              "description": "長期企劃、研究與持續跟進的內容。",
+              "href": "/DeluxeAvidSite/projects",
+              "hasMedia": true
+            },
+            {
+              "label": "關於",
+              "description": "關於這個站與寫它的人。",
+              "href": "/DeluxeAvidSite/about",
+              "hasMedia": true
+            }
+          ],
+          "backgroundImage": true
+        },
+        "footer": {
+          "box": {
+            "top": 2591.34,
+            "left": 0,
+            "right": 834,
+            "bottom": 3006.19,
+            "width": 834,
+            "height": 414.84
+          },
+          "present": true,
+          "text": "人生のすべては時間で測ることはできない。Okuime's HomeGitHub→RSS→© 2026 Okuime"
+        },
+        "player": {
+          "box": {
+            "top": 1036,
+            "left": 418,
+            "right": 818,
+            "bottom": 1096,
+            "width": 400,
+            "height": 60
+          },
+          "bar": {
+            "top": 1036,
+            "left": 418,
+            "right": 818,
+            "bottom": 1096,
+            "width": 400,
+            "height": 60
+          },
+          "present": true,
+          "expanded": "false",
+          "panelInert": true,
+          "toggleExpanded": "false"
+        },
+        "headerChecks": {
+          "navItems": [
+            "首頁",
+            "博客",
+            "隨筆",
+            "展示",
+            "專題",
+            "關於"
+          ],
+          "brand": "Okuime's Home",
+          "themeSelectPresent": true
+        },
+        "contentChecks": {
+          "introLeadPresent": true,
+          "latestCount": 4,
+          "cardCount": 5,
+          "closingImageCount": 2,
+          "footerHasInscription": true,
+          "footerHasNote": true,
+          "footerHasSocialLinks": true
+        },
+        "fonts": [
+          {
+            "family": "General Sans",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "General Sans",
+            "weight": "500",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "GS Fallback",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GS Fallback",
+            "weight": "500",
+            "style": "italic",
+            "status": "loaded"
+          }
+        ],
+        "fontChecks": {
+          "light": true,
+          "italic": true
+        },
+        "fontResources": [
+          {
+            "name": "GeneralSans-Light.DM8dOCDz.woff2",
+            "transferSize": 300,
+            "decodedBodySize": 0
+          },
+          {
+            "name": "GeneralSans-MediumItalic.C3cYcTzO.woff2",
+            "transferSize": 300,
+            "decodedBodySize": 0
+          }
+        ],
+        "checks": {
+          "singleH1": true,
+          "heroTitleIsH1": true,
+          "introTitleIsH2": true,
+          "heroStartsBelowHeader": true,
+          "heroIsFullBleed": true,
+          "titleBelowHeader": true,
+          "titleInsideViewportHorizontally": true,
+          "titleInsideHero": true,
+          "noHorizontalOverflow": true,
+          "titleDoesNotOverlapPlayer": true,
+          "introFollowsHero": true,
+          "latestFollowsIntro": true,
+          "closingFollowsLatest": true,
+          "playerPresent": true,
+          "footerPresent": true
+        }
+      }
+    },
+    "mobile": {
+      "theme": "light",
+      "appliedTheme": "light",
+      "platformFonts": {
+        "light": [
+          {
+            "familyName": "General Sans Light",
+            "postScriptName": "GeneralSans-Light",
+            "isCustomFont": true,
+            "glyphCount": 17
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "General Sans Medium Italic",
+            "postScriptName": "GeneralSans-MediumItalic",
+            "isCustomFont": true,
+            "glyphCount": 33
+          }
+        ]
+      },
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 2
+        },
+        "theme": "light",
+        "header": {
+          "top": 0,
+          "left": 0,
+          "right": 390,
+          "bottom": 107.16,
+          "width": 390,
+          "height": 107.16
+        },
+        "main": {
+          "top": 107.16,
+          "left": 18,
+          "right": 372,
+          "bottom": 2173.03,
+          "width": 354,
+          "height": 2065.88
+        },
+        "body": {
+          "overflowX": "clip",
+          "scrollWidth": 390,
+          "scrollHeight": 2567,
+          "horizontalOverflow": 0
+        },
+        "sectionOrder": [
+          "home-hero",
+          "intro",
+          "latest",
+          "home-closing"
+        ],
+        "hero": {
+          "top": 107.16,
+          "left": 0,
+          "right": 390,
+          "bottom": 630.42,
+          "width": 390,
+          "height": 523.27
+        },
+        "heroRatio": 0.62,
+        "title": {
+          "box": {
+            "top": 296.78,
+            "left": 16,
+            "right": 374,
+            "bottom": 428.78,
+            "width": 358,
+            "height": 132
+          },
+          "textBox": {
+            "top": 290.78,
+            "left": 16,
+            "right": 354.89,
+            "bottom": 433.78
+          },
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "44px",
+            "lineHeight": "44px",
+            "color": "rgb(15, 18, 25)",
+            "textAlign": "left"
+          }
+        },
+        "lines": {
+          "light": {
+            "box": {
+              "top": 296.78,
+              "left": 16,
+              "right": 374,
+              "bottom": 340.78,
+              "width": 358,
+              "height": 44
+            },
+            "textRects": [
+              {
+                "top": 290.78,
+                "left": 16,
+                "right": 326.73,
+                "bottom": 345.78,
+                "width": 310.73,
+                "height": 55
+              }
+            ],
+            "lineCount": 1,
+            "computed": {
+              "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+              "fontSize": "44px",
+              "fontWeight": "300",
+              "fontStyle": "normal",
+              "lineHeight": "44px",
+              "letterSpacing": "-1.54px",
+              "color": "rgb(15, 18, 25)",
+              "webkitFontSmoothing": "antialiased"
+            }
+          },
+          "italic": {
+            "box": {
+              "top": 340.78,
+              "left": 16,
+              "right": 374,
+              "bottom": 428.78,
+              "width": 358,
+              "height": 88
+            },
+            "textRects": [
+              {
+                "top": 334.78,
+                "left": 16,
+                "right": 276.09,
+                "bottom": 389.78,
+                "width": 260.09,
+                "height": 55
+              },
+              {
+                "top": 378.78,
+                "left": 16,
+                "right": 354.89,
+                "bottom": 433.78,
+                "width": 338.89,
+                "height": 55
+              }
+            ],
+            "lineCount": 2,
+            "computed": {
+              "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+              "fontSize": "44px",
+              "fontWeight": "500",
+              "fontStyle": "italic",
+              "lineHeight": "44px",
+              "letterSpacing": "-1.76px",
+              "color": "rgb(15, 18, 25)",
+              "webkitFontSmoothing": "antialiased"
+            }
+          }
+        },
+        "intro": {
+          "className": "intro",
+          "box": {
+            "top": 630.42,
+            "left": 36,
+            "right": 354,
+            "bottom": 839.27,
+            "width": 318,
+            "height": 208.84
+          },
+          "eyebrow": "Okuime · 個人站",
+          "title": "Welcome to Dystopia",
+          "titleTag": "H2",
+          "lead": "我想我 是壞人 故意不聽懂你的拒絕",
+          "quickLinks": [
+            {
+              "text": "關於這個站",
+              "href": "/DeluxeAvidSite/about"
+            },
+            {
+              "text": "訂閱 RSS",
+              "href": "/DeluxeAvidSite/rss.xml"
+            }
+          ]
+        },
+        "latest": {
+          "box": {
+            "top": 839.27,
+            "left": 36,
+            "right": 354,
+            "bottom": 1384.94,
+            "width": 318,
+            "height": 545.67
+          },
+          "heading": "最近",
+          "archiveLink": "全部文章",
+          "items": [
+            {
+              "title": "「陝」還是「陜」",
+              "href": "/DeluxeAvidSite/blog/shan-hai-shi-xia",
+              "date": "2026年12月11日",
+              "hasDescription": true
+            },
+            {
+              "title": "完整解說2011版俄羅斯國家形象宣傳片",
+              "href": "/DeluxeAvidSite/blog/wan-zheng-jie-shuo-2011-ban-e-luo-si-guo-jia-xing-xiang-xuan-chuan-pian",
+              "date": "2026年11月27日",
+              "hasDescription": true
+            },
+            {
+              "title": "丑丑鱼的快捷刷法",
+              "href": "/DeluxeAvidSite/blog/chou-chou-yu-de-kuai-jie-shua-fa",
+              "date": "2026年11月20日",
+              "hasDescription": true
+            },
+            {
+              "title": "東京車站的一點思考",
+              "href": "/DeluxeAvidSite/blog/tokyo-station-thought",
+              "date": "2026年6月5日",
+              "hasDescription": true
+            }
+          ]
+        },
+        "closing": {
+          "box": {
+            "top": 1424.94,
+            "left": 0,
+            "right": 390,
+            "bottom": 2173.03,
+            "width": 390,
+            "height": 748.09
+          },
+          "cards": [
+            {
+              "label": "博客",
+              "description": "遊戲評論、體驗與各類正式文章。",
+              "href": "/DeluxeAvidSite/blog",
+              "hasMedia": true
+            },
+            {
+              "label": "隨筆",
+              "description": "日常觀察、生活記錄與較短的思考。",
+              "href": "/DeluxeAvidSite/essays",
+              "hasMedia": true
+            },
+            {
+              "label": "展示",
+              "description": "收藏、作品與資料的整理。",
+              "href": "/DeluxeAvidSite/showcase",
+              "hasMedia": true
+            },
+            {
+              "label": "專題",
+              "description": "長期企劃、研究與持續跟進的內容。",
+              "href": "/DeluxeAvidSite/projects",
+              "hasMedia": true
+            },
+            {
+              "label": "關於",
+              "description": "關於這個站與寫它的人。",
+              "href": "/DeluxeAvidSite/about",
+              "hasMedia": true
+            }
+          ],
+          "backgroundImage": true
+        },
+        "footer": {
+          "box": {
+            "top": 2173.03,
+            "left": 0,
+            "right": 390,
+            "bottom": 2566.92,
+            "width": 390,
+            "height": 393.89
+          },
+          "present": true,
+          "text": "人生のすべては時間で測ることはできない。Okuime's HomeGitHub→RSS→© 2026 Okuime"
+        },
+        "player": {
+          "box": {
+            "top": 776,
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "width": 366,
+            "height": 56
+          },
+          "bar": {
+            "top": 776,
+            "left": 12,
+            "right": 378,
+            "bottom": 832,
+            "width": 366,
+            "height": 56
+          },
+          "present": true,
+          "expanded": "false",
+          "panelInert": true,
+          "toggleExpanded": "false"
+        },
+        "headerChecks": {
+          "navItems": [
+            "首頁",
+            "博客",
+            "隨筆",
+            "展示",
+            "專題",
+            "關於"
+          ],
+          "brand": "Okuime's Home",
+          "themeSelectPresent": true
+        },
+        "contentChecks": {
+          "introLeadPresent": true,
+          "latestCount": 4,
+          "cardCount": 5,
+          "closingImageCount": 2,
+          "footerHasInscription": true,
+          "footerHasNote": true,
+          "footerHasSocialLinks": true
+        },
+        "fonts": [
+          {
+            "family": "General Sans",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "General Sans",
+            "weight": "500",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "GS Fallback",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GS Fallback",
+            "weight": "500",
+            "style": "italic",
+            "status": "loaded"
+          }
+        ],
+        "fontChecks": {
+          "light": true,
+          "italic": true
+        },
+        "fontResources": [
+          {
+            "name": "GeneralSans-Light.DM8dOCDz.woff2",
+            "transferSize": 300,
+            "decodedBodySize": 0
+          },
+          {
+            "name": "GeneralSans-MediumItalic.C3cYcTzO.woff2",
+            "transferSize": 300,
+            "decodedBodySize": 0
+          }
+        ],
+        "checks": {
+          "singleH1": true,
+          "heroTitleIsH1": true,
+          "introTitleIsH2": true,
+          "heroStartsBelowHeader": true,
+          "heroIsFullBleed": true,
+          "titleBelowHeader": true,
+          "titleInsideViewportHorizontally": true,
+          "titleInsideHero": true,
+          "noHorizontalOverflow": true,
+          "titleDoesNotOverlapPlayer": true,
+          "introFollowsHero": true,
+          "latestFollowsIntro": true,
+          "closingFollowsLatest": true,
+          "playerPresent": true,
+          "footerPresent": true
+        }
+      }
+    },
+    "desktop-dark": {
+      "theme": "dark",
+      "appliedTheme": "dark",
+      "platformFonts": {
+        "light": [
+          {
+            "familyName": "General Sans Light",
+            "postScriptName": "GeneralSans-Light",
+            "isCustomFont": true,
+            "glyphCount": 17
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "General Sans Medium Italic",
+            "postScriptName": "GeneralSans-MediumItalic",
+            "isCustomFont": true,
+            "glyphCount": 34
+          }
+        ]
+      },
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1
+        },
+        "theme": "dark",
+        "header": {
+          "top": 0,
+          "left": 0,
+          "right": 1440,
+          "bottom": 65,
+          "width": 1440,
+          "height": 65
+        },
+        "main": {
+          "top": 65,
+          "left": 360,
+          "right": 1080,
+          "bottom": 1806.69,
+          "width": 720,
+          "height": 1741.69
+        },
+        "body": {
+          "overflowX": "clip",
+          "scrollWidth": 1440,
+          "scrollHeight": 2312,
+          "horizontalOverflow": 0
+        },
+        "sectionOrder": [
+          "home-hero",
+          "intro",
+          "latest",
+          "home-closing"
+        ],
+        "hero": {
+          "top": 65,
+          "left": 0,
+          "right": 1440,
+          "bottom": 677,
+          "width": 1440,
+          "height": 612
+        },
+        "heroRatio": 0.68,
+        "title": {
+          "box": {
+            "top": 270.73,
+            "left": 43.19,
+            "right": 1396.81,
+            "bottom": 462.27,
+            "width": 1353.63,
+            "height": 191.53
+          },
+          "textBox": {
+            "top": 257.73,
+            "left": 43.19,
+            "right": 1362,
+            "bottom": 473.5
+          },
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "95.76px",
+            "lineHeight": "95.76px",
+            "color": "rgb(235, 239, 247)",
+            "textAlign": "left"
+          }
+        },
+        "lines": {
+          "light": {
+            "box": {
+              "top": 270.73,
+              "left": 43.19,
+              "right": 1396.81,
+              "bottom": 366.5,
+              "width": 1353.63,
+              "height": 95.77
+            },
+            "textRects": [
+              {
+                "top": 257.73,
+                "left": 43.19,
+                "right": 719.45,
+                "bottom": 377.73,
+                "width": 676.27,
+                "height": 120
+              }
+            ],
+            "lineCount": 1,
+            "computed": {
+              "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+              "fontSize": "95.76px",
+              "fontWeight": "300",
+              "fontStyle": "normal",
+              "lineHeight": "95.76px",
+              "letterSpacing": "-3.3516px",
+              "color": "rgb(235, 239, 247)",
+              "webkitFontSmoothing": "antialiased"
+            }
+          },
+          "italic": {
+            "box": {
+              "top": 366.5,
+              "left": 43.19,
+              "right": 1396.81,
+              "bottom": 462.27,
+              "width": 1353.63,
+              "height": 95.77
+            },
+            "textRects": [
+              {
+                "top": 353.5,
+                "left": 43.19,
+                "right": 1362,
+                "bottom": 473.5,
+                "width": 1318.81,
+                "height": 120
+              }
+            ],
+            "lineCount": 1,
+            "computed": {
+              "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+              "fontSize": "95.76px",
+              "fontWeight": "500",
+              "fontStyle": "italic",
+              "lineHeight": "95.76px",
+              "letterSpacing": "-3.8304px",
+              "color": "rgb(235, 239, 247)",
+              "webkitFontSmoothing": "antialiased"
+            }
+          }
+        },
+        "intro": {
+          "className": "intro",
+          "box": {
+            "top": 677,
+            "left": 380,
+            "right": 1060,
+            "bottom": 895.44,
+            "width": 680,
+            "height": 218.44
+          },
+          "eyebrow": "Okuime · 個人站",
+          "title": "Welcome to Dystopia",
+          "titleTag": "H2",
+          "lead": "我想我 是壞人 故意不聽懂你的拒絕",
+          "quickLinks": [
+            {
+              "text": "關於這個站",
+              "href": "/DeluxeAvidSite/about"
+            },
+            {
+              "text": "訂閱 RSS",
+              "href": "/DeluxeAvidSite/rss.xml"
+            }
+          ]
+        },
+        "latest": {
+          "box": {
+            "top": 895.44,
+            "left": 380,
+            "right": 1060,
+            "bottom": 1341.98,
+            "width": 680,
+            "height": 446.55
+          },
+          "heading": "最近",
+          "archiveLink": "全部文章",
+          "items": [
+            {
+              "title": "「陝」還是「陜」",
+              "href": "/DeluxeAvidSite/blog/shan-hai-shi-xia",
+              "date": "2026年12月11日",
+              "hasDescription": true
+            },
+            {
+              "title": "完整解說2011版俄羅斯國家形象宣傳片",
+              "href": "/DeluxeAvidSite/blog/wan-zheng-jie-shuo-2011-ban-e-luo-si-guo-jia-xing-xiang-xuan-chuan-pian",
+              "date": "2026年11月27日",
+              "hasDescription": true
+            },
+            {
+              "title": "丑丑鱼的快捷刷法",
+              "href": "/DeluxeAvidSite/blog/chou-chou-yu-de-kuai-jie-shua-fa",
+              "date": "2026年11月20日",
+              "hasDescription": true
+            },
+            {
+              "title": "東京車站的一點思考",
+              "href": "/DeluxeAvidSite/blog/tokyo-station-thought",
+              "date": "2026年6月5日",
+              "hasDescription": true
+            }
+          ]
+        },
+        "closing": {
+          "box": {
+            "top": 1381.98,
+            "left": 0,
+            "right": 1440,
+            "bottom": 1806.69,
+            "width": 1440,
+            "height": 424.7
+          },
+          "cards": [
+            {
+              "label": "博客",
+              "description": "遊戲評論、體驗與各類正式文章。",
+              "href": "/DeluxeAvidSite/blog",
+              "hasMedia": true
+            },
+            {
+              "label": "隨筆",
+              "description": "日常觀察、生活記錄與較短的思考。",
+              "href": "/DeluxeAvidSite/essays",
+              "hasMedia": true
+            },
+            {
+              "label": "展示",
+              "description": "收藏、作品與資料的整理。",
+              "href": "/DeluxeAvidSite/showcase",
+              "hasMedia": true
+            },
+            {
+              "label": "專題",
+              "description": "長期企劃、研究與持續跟進的內容。",
+              "href": "/DeluxeAvidSite/projects",
+              "hasMedia": true
+            },
+            {
+              "label": "關於",
+              "description": "關於這個站與寫它的人。",
+              "href": "/DeluxeAvidSite/about",
+              "hasMedia": true
+            }
+          ],
+          "backgroundImage": true
+        },
+        "footer": {
+          "box": {
+            "top": 1806.69,
+            "left": 0,
+            "right": 1440,
+            "bottom": 2311.97,
+            "width": 1440,
+            "height": 505.28
+          },
+          "present": true,
+          "text": "人生のすべては時間で測ることはできない。Okuime's HomeGitHub→RSS→© 2026 Okuime"
+        },
+        "player": {
+          "box": {
+            "top": 816,
+            "left": 1016,
+            "right": 1416,
+            "bottom": 876,
+            "width": 400,
+            "height": 60
+          },
+          "bar": {
+            "top": 816,
+            "left": 1016,
+            "right": 1416,
+            "bottom": 876,
+            "width": 400,
+            "height": 60
+          },
+          "present": true,
+          "expanded": "false",
+          "panelInert": true,
+          "toggleExpanded": "false"
+        },
+        "headerChecks": {
+          "navItems": [
+            "首頁",
+            "博客",
+            "隨筆",
+            "展示",
+            "專題",
+            "關於"
+          ],
+          "brand": "Okuime's Home",
+          "themeSelectPresent": true
+        },
+        "contentChecks": {
+          "introLeadPresent": true,
+          "latestCount": 4,
+          "cardCount": 5,
+          "closingImageCount": 2,
+          "footerHasInscription": true,
+          "footerHasNote": true,
+          "footerHasSocialLinks": true
+        },
+        "fonts": [
+          {
+            "family": "General Sans",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "General Sans",
+            "weight": "500",
+            "style": "italic",
+            "status": "loaded"
+          },
+          {
+            "family": "GS Fallback",
+            "weight": "300",
+            "style": "normal",
+            "status": "loaded"
+          },
+          {
+            "family": "GS Fallback",
+            "weight": "500",
+            "style": "italic",
+            "status": "loaded"
+          }
+        ],
+        "fontChecks": {
+          "light": true,
+          "italic": true
+        },
+        "fontResources": [
+          {
+            "name": "GeneralSans-Light.DM8dOCDz.woff2",
+            "transferSize": 300,
+            "decodedBodySize": 0
+          },
+          {
+            "name": "GeneralSans-MediumItalic.C3cYcTzO.woff2",
+            "transferSize": 300,
+            "decodedBodySize": 0
+          }
+        ],
+        "checks": {
+          "singleH1": true,
+          "heroTitleIsH1": true,
+          "introTitleIsH2": true,
+          "heroStartsBelowHeader": true,
+          "heroIsFullBleed": true,
+          "titleBelowHeader": true,
+          "titleInsideViewportHorizontally": true,
+          "titleInsideHero": true,
+          "noHorizontalOverflow": true,
+          "titleDoesNotOverlapPlayer": true,
+          "introFollowsHero": true,
+          "latestFollowsIntro": true,
+          "closingFollowsLatest": true,
+          "playerPresent": true,
+          "footerPresent": true
+        }
+      }
+    }
+  },
+  "sweep": [
+    {
+      "width": 2560,
+      "height": 1000,
+      "viewport": {
+        "width": 2560,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "108.27px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 680,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 1920,
+      "height": 1000,
+      "viewport": {
+        "width": 1920,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "108.27px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 680,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 1680,
+      "height": 1000,
+      "viewport": {
+        "width": 1680,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "108.27px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 680,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 1600,
+      "height": 1000,
+      "viewport": {
+        "width": 1600,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "106.4px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 680,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "95.76px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 680,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 1366,
+      "height": 1000,
+      "viewport": {
+        "width": 1366,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "90.839px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 680,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 1280,
+      "height": 1000,
+      "viewport": {
+        "width": 1280,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "85.12px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 680,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 1024,
+      "height": 1000,
+      "viewport": {
+        "width": 1024,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "68.096px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 680,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 900,
+      "height": 1000,
+      "viewport": {
+        "width": 900,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "59.85px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 680,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 834,
+      "height": 1000,
+      "viewport": {
+        "width": 834,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "55.461px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 620,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 768,
+      "height": 1000,
+      "viewport": {
+        "width": 768,
+        "height": 1000,
+        "dpr": 1
+      },
+      "titleFontSize": "51.072px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 620,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 720,
+      "height": 844,
+      "viewport": {
+        "width": 720,
+        "height": 844,
+        "dpr": 1
+      },
+      "titleFontSize": "47.88px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 523.27,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 700,
+      "height": 844,
+      "viewport": {
+        "width": 700,
+        "height": 844,
+        "dpr": 1
+      },
+      "titleFontSize": "46.55px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 1,
+      "horizontalOverflow": 0,
+      "heroHeight": 523.27,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 640,
+      "height": 844,
+      "viewport": {
+        "width": 640,
+        "height": 844,
+        "dpr": 1
+      },
+      "titleFontSize": "44px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 2,
+      "horizontalOverflow": 0,
+      "heroHeight": 523.27,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 600,
+      "height": 844,
+      "viewport": {
+        "width": 600,
+        "height": 844,
+        "dpr": 1
+      },
+      "titleFontSize": "44px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 2,
+      "horizontalOverflow": 0,
+      "heroHeight": 523.27,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 520,
+      "height": 844,
+      "viewport": {
+        "width": 520,
+        "height": 844,
+        "dpr": 1
+      },
+      "titleFontSize": "44px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 2,
+      "horizontalOverflow": 0,
+      "heroHeight": 523.27,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "viewport": {
+        "width": 430,
+        "height": 844,
+        "dpr": 1
+      },
+      "titleFontSize": "44px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 2,
+      "horizontalOverflow": 0,
+      "heroHeight": 523.27,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 1
+      },
+      "titleFontSize": "44px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 2,
+      "horizontalOverflow": 0,
+      "heroHeight": 523.27,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "viewport": {
+        "width": 360,
+        "height": 844,
+        "dpr": 1
+      },
+      "titleFontSize": "44px",
+      "lighterTitleLines": 1,
+      "italicTitleLines": 3,
+      "horizontalOverflow": 0,
+      "heroHeight": 523.27,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "viewport": {
+        "width": 320,
+        "height": 844,
+        "dpr": 1
+      },
+      "titleFontSize": "44px",
+      "lighterTitleLines": 2,
+      "italicTitleLines": 3,
+      "horizontalOverflow": 0,
+      "heroHeight": 523.27,
+      "introStartsAfterHero": true,
+      "titleInsideHero": true,
+      "titleDoesNotOverlapPlayer": true
+    }
+  ],
+  "prototype": {
+    "title": "A quiet home\nfor everything worth keeping.",
+    "h1": "H1",
+    "lightFont": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+    "lightSize": "108.27px",
+    "italicSize": "108.27px",
+    "lightLines": 1,
+    "italicLines": 1,
+    "fontFacesLoaded": [
+      {
+        "family": "General Sans",
+        "weight": "300",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "General Sans",
+        "weight": "500",
+        "style": "italic",
+        "status": "loaded"
+      }
+    ]
+  },
+  "playerInteraction": {
+    "before": {
+      "expanded": "false",
+      "toggleExpanded": "false",
+      "panelInert": true
+    },
+    "open": {
+      "expanded": "true",
+      "toggleExpanded": "true",
+      "panelInert": false
+    },
+    "closed": {
+      "expanded": "false",
+      "toggleExpanded": "false",
+      "panelInert": true
+    }
+  },
+  "clientNavigation": {
+    "path": "/DeluxeAvidSite",
+    "heroPresent": true,
+    "titlePresent": true,
+    "titleFontSizes": {
+      "light": "95.76px",
+      "italic": "95.76px"
+    },
+    "fontsLoaded": [
+      {
+        "family": "General Sans",
+        "weight": "300",
+        "style": "normal",
+        "status": "loaded"
+      },
+      {
+        "family": "General Sans",
+        "weight": "500",
+        "style": "italic",
+        "status": "loaded"
+      }
+    ],
+    "playerPresent": true,
+    "footerPresent": true,
+    "h1Count": 1
+  }
+}

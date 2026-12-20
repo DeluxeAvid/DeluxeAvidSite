@@ -1,0 +1,45 @@
+/*
+  Shared General Sans faces for the typography-led hero work.
+  Imported by HeroTitle.astro, so only pages using that component receive
+  these declarations. The two font files are the real 300 normal and
+  500 italic faces from Fontshare.
+*/
+
+@font-face {
+  font-family: "General Sans";
+  src: url("../assets/fonts/general-sans/GeneralSans-Light.woff2")
+    format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("../assets/fonts/general-sans/GeneralSans-MediumItalic.woff2")
+    format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+/*
+  The reference stack names a "GS Fallback" family. Alias the local Arial
+  faces instead of shipping another font file; the italic line keeps an
+  actual italic fallback if General Sans ever fails to load.
+*/
+@font-face {
+  font-family: "GS Fallback";
+  src: local("Arial");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GS Fallback";
+  src: local("Arial Italic"), local("Arial-ItalicMT");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}

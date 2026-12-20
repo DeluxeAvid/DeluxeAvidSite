@@ -1,0 +1,48 @@
+---
+import "../styles/general-sans.css";
+
+interface Props {
+  first: string;
+  second: string;
+  id?: string;
+}
+
+const { first, second, id } = Astro.props;
+---
+
+<h1 class="hero-title" id={id} lang="en">
+  <span class="hero-title__line hero-title__line--light">{first}</span>
+  <span class="hero-title__line hero-title__line--italic">{second}</span>
+</h1>
+
+<style>
+  .hero-title {
+    margin: 0;
+    padding: var(--hero-title-padding, 0);
+    color: inherit;
+    font-family: "General Sans", "GS Fallback", Arial, sans-serif;
+    font-size: var(--hero-size, clamp(3rem, 7.52vw, 108.27px));
+    font-weight: 300;
+    line-height: var(--hero-leading, 1);
+    letter-spacing: normal;
+    -webkit-font-smoothing: antialiased;
+    text-align: left;
+  }
+
+  .hero-title__line {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .hero-title__line--light {
+    font-weight: 300;
+    font-style: normal;
+    letter-spacing: -0.035em;
+  }
+
+  .hero-title__line--italic {
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: -0.04em;
+  }
+</style>

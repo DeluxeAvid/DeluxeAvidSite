@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HeroTitle from "../components/HeroTitle.astro";
+import "../styles/hero-typography.css";
+
+const heroCopy = {
+  light: "A quiet home",
+  italic: "for everything worth keeping.",
+};
+---
+
+<BaseLayout
+  title="Hero Typography Prototype"
+  description="A standalone General Sans hero typography prototype for Okuime's Home."
+>
+  <section
+    class="hero-prototype"
+    aria-labelledby="hero-typography-title"
+    data-hero-prototype
+  >
+    <div class="hero-prototype__inner">
+      <div class="hero-prototype__kicker">
+        <p class="hero-prototype__eyebrow">Hero Typography Study</p>
+        <p class="hero-prototype__index" aria-hidden="true">
+          Okuime's Home / 01
+        </p>
+      </div>
+
+      <HeroTitle
+        id="hero-typography-title"
+        first={heroCopy.light}
+        second={heroCopy.italic}
+      />
+
+      <div class="hero-prototype__meta">
+        <p>Placeholder copy · final wording pending review</p>
+        <p class="hero-prototype__spec" lang="en">
+          General Sans 300 / 500 Italic
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

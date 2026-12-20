@@ -2,6 +2,7 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import HomeHero from "../components/HomeHero.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import { NAV_ITEMS } from "../consts";
 import { withBase } from "../lib/url";
@@ -24,12 +25,18 @@ for (const { collection, entry } of published) {
 
 const sections = NAV_ITEMS.filter((item) => item.description);
 const closingPhoto = withBase("/images/homepage-closing.jfif");
+const heroCopy = {
+	first: "A divergent place",
+	second: "To explore and perceive the world.",
+};
 ---
 
 <BaseLayout>
+	<HomeHero first={heroCopy.first} second={heroCopy.second} />
+
 	<section class="intro">
 		<p class="eyebrow">Okuime · 個人站</p>
-		<h1>Welcome to Dystopia</h1>
+		<h2 class="intro-title">Welcome to Dystopia</h2>
 		<p class="lead">
 			我想我 是壞人 故意不聽懂你的拒絕
 		</p>
@@ -124,9 +131,9 @@ const closingPhoto = withBase("/images/homepage-closing.jfif");
 		text-transform: uppercase;
 	}
 
-	.intro h1 {
+	.intro-title {
 		margin: 0 0 1rem;
-		font-size: clamp(2.2rem, 6vw, 3.2rem);
+		font-size: clamp(1.5rem, 2.4vw, 2rem);
 		letter-spacing: -0.01em;
 	}
 
@@ -427,6 +434,10 @@ const closingPhoto = withBase("/images/homepage-closing.jfif");
 </style>
 
 <style is:global>
+	main:has(> .home-hero) {
+		padding-top: 0;
+	}
+
 	body:has(.home-closing) {
 		overflow-x: clip;
 	}

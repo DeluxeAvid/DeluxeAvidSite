@@ -1,0 +1,208 @@
+---
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
+import sharp from "sharp";
+import HeroTitle from "./HeroTitle.astro";
+import { withBase } from "../lib/url";
+
+interface Props {
+  first: string;
+  second: string;
+}
+
+const { first, second } = Astro.props;
+
+// Astro runs commands from the project root; read the source images at build time.
+const marqueeDir = join(process.cwd(), "public", "images", "hero-marquee");
+
+const imageFiles = (await readdir(marqueeDir))
+  .filter((file) => /\.(?:avif|jpe?g|png|webp)$/i.test(file))
+  .sort((a, b) =>
+    a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }),
+  );
+
+const marqueeImages = await Promise.all(
+  imageFiles.map(async (file) => {
+    const metadata = await sharp(join(marqueeDir, file)).metadata();
+    const rotated = (metadata.orientation ?? 1) >= 5;
+
+    if (!metadata.width || !metadata.height) {
+      throw new Error(`Could not read image dimensions: ${file}`);
+    }
+
+    return {
+      src: withBase(`/images/hero-marquee/${encodeURIComponent(file)}`),
+      width: rotated ? metadata.height : metadata.width,
+      height: rotated ? metadata.width : metadata.height,
+    };
+  }),
+);
+
+// The duplicate makes the -50% translate loop seamless without any JS.
+const slides = [...marqueeImages, ...marqueeImages];
+const eagerCount = 4;
+---
+
+<section class="home-hero" aria-labelledby="home-hero-title" data-home-hero>
+  <div class="home-hero__inner">
+    <HeroTitle id="home-hero-title" first={first} second={second} />
+  </div>
+
+  {
+    marqueeImages.length > 0 && (
+      <div class="home-hero__marquee" aria-hidden="true">
+        <div class="home-hero__marquee-track">
+          {slides.map((image, index) => (
+            <div
+              class:list={[
+                "home-hero__slide",
+                {
+                  "home-hero__slide--clone": index >= marqueeImages.length,
+                },
+              ]}
+              style={`aspect-ratio: ${image.width} / ${image.height}`}
+            >
+              <img
+                class="home-hero__image"
+                src={image.src}
+                width={image.width}
+                height={image.height}
+                alt=""
+                loading={
+                  index % marqueeImages.length < eagerCount ? "eager" : "lazy"
+                }
+                fetchpriority="low"
+                decoding="async"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .home-hero {
+    --hero-size: clamp(2.75rem, 6.65vw, 108.27px);
+    --hero-leading: 1;
+    --hero-gutter: clamp(1rem, 3vw, 3rem);
+    --hero-band-height: clamp(19rem, 30vw, 27rem);
+    --hero-band-overlap: calc(var(--hero-size) * 0.7);
+    --hero-band-fade: calc(var(--hero-size) * 1.25);
+    --hero-marquee-gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    --hero-marquee-duration: 80s;
+
+    position: relative;
+    isolation: isolate;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding-block: clamp(2.5rem, 5.5svh, 4rem) clamp(2.5rem, 6svh, 4.5rem);
+    box-sizing: border-box;
+    overflow-x: clip;
+  }
+
+  .home-hero__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    /* Keep the title's content width identical to the original hero at wide viewports. */
+    max-width: calc(96rem + var(--hero-gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--hero-gutter);
+    box-sizing: border-box;
+  }
+
+  .home-hero__marquee {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: var(--hero-band-height);
+    margin-top: calc(var(--hero-band-overlap) * -1);
+    overflow: hidden;
+  }
+
+  /*
+    The images are pulled up underneath the last line of the title, and this
+    page-colored veil keeps that overlap readable in both color themes.
+  */
+  .home-hero__marquee::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: var(--hero-band-fade);
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--page-bg) 88%, transparent) 0%,
+      color-mix(in srgb, var(--page-bg) 76%, transparent) 40%,
+      color-mix(in srgb, var(--page-bg) 45%, transparent) 68%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  /*
+    Two copies of the same numbered sequence share URLs, so the browser only
+    downloads each image once. Every slide carries its trailing gap, which
+    makes the track exactly two equal halves and the loop seamless at -50%.
+  */
+  .home-hero__marquee-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    transform: translate3d(-50%, 0, 0);
+    animation: home-hero-marquee var(--hero-marquee-duration) linear infinite;
+    will-change: transform;
+  }
+
+  .home-hero__slide {
+    flex: none;
+    height: 100%;
+    margin-right: var(--hero-marquee-gap);
+    overflow: hidden;
+    background: rgb(var(--gray-light));
+  }
+
+  .home-hero__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  @keyframes home-hero-marquee {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .home-hero {
+      --hero-band-height: clamp(13rem, 38svh, 20rem);
+      --hero-band-overlap: calc(var(--hero-size) * 0.5);
+      --hero-marquee-gap: 0.65rem;
+      --hero-marquee-duration: 60s;
+
+      padding-block: 2rem 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero__marquee-track {
+      animation: none;
+      transform: none;
+      will-change: auto;
+    }
+
+    .home-hero__slide--clone {
+      display: none;
+    }
+  }
+</style>

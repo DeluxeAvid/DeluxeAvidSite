@@ -1,0 +1,1129 @@
+{
+  "url": "http://127.0.0.1:4322/DeluxeAvidSite/hero-typography/",
+  "screenshots": [
+    {
+      "file": "docs/hero-typography/desktop.png",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "theme": "light"
+    },
+    {
+      "file": "docs/hero-typography/tablet.png",
+      "width": 834,
+      "height": 1112,
+      "deviceScaleFactor": 2,
+      "theme": "light"
+    },
+    {
+      "file": "docs/hero-typography/mobile.png",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "theme": "light"
+    },
+    {
+      "file": "docs/hero-typography/desktop-dark.png",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "theme": "dark"
+    }
+  ],
+  "primary": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "theme": "light",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "scrollWidth": 1440,
+      "horizontalOverflow": 0,
+      "header": {
+        "top": 0,
+        "right": 1440,
+        "bottom": 65,
+        "left": 0,
+        "width": 1440,
+        "height": 65
+      },
+      "hero": {
+        "top": 65,
+        "right": 1440,
+        "bottom": 901,
+        "left": 0,
+        "width": 1440,
+        "height": 836
+      },
+      "main": {
+        "top": 65,
+        "right": 1440,
+        "bottom": 901,
+        "left": 0,
+        "width": 1440,
+        "height": 836
+      },
+      "title": {
+        "box": {
+          "top": 293.13,
+          "right": 1380,
+          "bottom": 626.66,
+          "left": 60,
+          "width": 1320,
+          "height": 333.53
+        },
+        "computed": {
+          "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+          "fontSize": "108.27px",
+          "lineHeight": "108.27px"
+        }
+      },
+      "lines": {
+        "light": {
+          "box": {
+            "top": 356.13,
+            "right": 1371.34,
+            "bottom": 464.39,
+            "left": 60,
+            "width": 1311.34,
+            "height": 108.27
+          },
+          "textRects": [
+            {
+              "top": 342.13,
+              "right": 656.8,
+              "bottom": 477.13,
+              "left": 60,
+              "width": 596.8,
+              "height": 135
+            }
+          ],
+          "lineCount": 1,
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "108.27px",
+            "fontWeight": "300",
+            "fontStyle": "normal",
+            "lineHeight": "108.27px",
+            "letterSpacing": "-3.78945px",
+            "color": "rgb(15, 18, 25)",
+            "webkitFontSmoothing": "antialiased"
+          }
+        },
+        "italic": {
+          "box": {
+            "top": 464.39,
+            "right": 1371.34,
+            "bottom": 572.66,
+            "left": 60,
+            "width": 1311.34,
+            "height": 108.27
+          },
+          "textRects": [
+            {
+              "top": 450.39,
+              "right": 1349.17,
+              "bottom": 585.39,
+              "left": 60,
+              "width": 1289.17,
+              "height": 135
+            }
+          ],
+          "lineCount": 1,
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "108.27px",
+            "fontWeight": "500",
+            "fontStyle": "italic",
+            "lineHeight": "108.27px",
+            "letterSpacing": "-4.3308px",
+            "color": "rgb(15, 18, 25)",
+            "webkitFontSmoothing": "antialiased"
+          }
+        }
+      },
+      "meta": {
+        "top": 757.67,
+        "right": 796,
+        "bottom": 792,
+        "left": 60,
+        "width": 736,
+        "height": 34.33
+      },
+      "player": {
+        "top": 816,
+        "right": 1416,
+        "bottom": 876,
+        "left": 1016,
+        "width": 400,
+        "height": 60
+      },
+      "playerBar": {
+        "top": 816,
+        "right": 1416,
+        "bottom": 876,
+        "left": 1016,
+        "width": 400,
+        "height": 60
+      },
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      },
+      "fonts": [
+        {
+          "family": "General Sans",
+          "weight": "300",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "General Sans",
+          "weight": "500",
+          "style": "italic",
+          "status": "loaded"
+        },
+        {
+          "family": "GS Fallback",
+          "weight": "300",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "GS Fallback",
+          "weight": "500",
+          "style": "italic",
+          "status": "loaded"
+        }
+      ],
+      "fontChecks": {
+        "light": true,
+        "italic": true
+      },
+      "fontResources": [
+        {
+          "name": "GeneralSans-Light.DM8dOCDz.woff2",
+          "transferSize": 24364,
+          "decodedBodySize": 24064
+        },
+        {
+          "name": "GeneralSans-MediumItalic.C3cYcTzO.woff2",
+          "transferSize": 25684,
+          "decodedBodySize": 25384
+        }
+      ],
+      "platformFonts": {
+        "light": [
+          {
+            "familyName": "General Sans Light",
+            "postScriptName": "GeneralSans-Light",
+            "isCustomFont": true,
+            "glyphCount": 12
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "General Sans Medium Italic",
+            "postScriptName": "GeneralSans-MediumItalic",
+            "isCustomFont": true,
+            "glyphCount": 29
+          }
+        ]
+      }
+    },
+    "tablet": {
+      "width": 834,
+      "height": 1112,
+      "deviceScaleFactor": 2,
+      "theme": "light",
+      "viewport": {
+        "width": 834,
+        "height": 1112,
+        "dpr": 2
+      },
+      "scrollWidth": 834,
+      "horizontalOverflow": 0,
+      "header": {
+        "top": 0,
+        "right": 834,
+        "bottom": 110.56,
+        "left": 0,
+        "width": 834,
+        "height": 110.56
+      },
+      "hero": {
+        "top": 110.56,
+        "right": 834,
+        "bottom": 1110.56,
+        "left": 0,
+        "width": 834,
+        "height": 1000
+      },
+      "main": {
+        "top": 110.56,
+        "right": 834,
+        "bottom": 1110.56,
+        "left": 0,
+        "width": 834,
+        "height": 1000
+      },
+      "title": {
+        "box": {
+          "top": 424.89,
+          "right": 800.64,
+          "bottom": 694.88,
+          "left": 33.36,
+          "width": 767.28,
+          "height": 269.98
+        },
+        "computed": {
+          "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+          "fontSize": "62.7168px",
+          "lineHeight": "62.7168px"
+        }
+      },
+      "lines": {
+        "light": {
+          "box": {
+            "top": 502.72,
+            "right": 795.63,
+            "bottom": 565.44,
+            "left": 33.36,
+            "width": 762.27,
+            "height": 62.72
+          },
+          "textRects": [
+            {
+              "top": 494.72,
+              "right": 379.02,
+              "bottom": 572.72,
+              "left": 33.36,
+              "width": 345.66,
+              "height": 78
+            }
+          ],
+          "lineCount": 1,
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "62.7168px",
+            "fontWeight": "300",
+            "fontStyle": "normal",
+            "lineHeight": "62.7168px",
+            "letterSpacing": "-2.19509px",
+            "color": "rgb(15, 18, 25)",
+            "webkitFontSmoothing": "antialiased"
+          }
+        },
+        "italic": {
+          "box": {
+            "top": 565.44,
+            "right": 795.63,
+            "bottom": 628.16,
+            "left": 33.36,
+            "width": 762.27,
+            "height": 62.72
+          },
+          "textRects": [
+            {
+              "top": 557.44,
+              "right": 780.05,
+              "bottom": 635.44,
+              "left": 33.36,
+              "width": 746.69,
+              "height": 78
+            }
+          ],
+          "lineCount": 1,
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "62.7168px",
+            "fontWeight": "500",
+            "fontStyle": "italic",
+            "lineHeight": "62.7168px",
+            "letterSpacing": "-2.50867px",
+            "color": "rgb(15, 18, 25)",
+            "webkitFontSmoothing": "antialiased"
+          }
+        }
+      },
+      "meta": {
+        "top": 941.8,
+        "right": 769.36,
+        "bottom": 976.13,
+        "left": 33.36,
+        "width": 736,
+        "height": 34.33
+      },
+      "player": {
+        "top": 1036,
+        "right": 818,
+        "bottom": 1096,
+        "left": 418,
+        "width": 400,
+        "height": 60
+      },
+      "playerBar": {
+        "top": 1036,
+        "right": 818,
+        "bottom": 1096,
+        "left": 418,
+        "width": 400,
+        "height": 60
+      },
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      },
+      "fonts": [
+        {
+          "family": "General Sans",
+          "weight": "300",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "General Sans",
+          "weight": "500",
+          "style": "italic",
+          "status": "loaded"
+        },
+        {
+          "family": "GS Fallback",
+          "weight": "300",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "GS Fallback",
+          "weight": "500",
+          "style": "italic",
+          "status": "loaded"
+        }
+      ],
+      "fontChecks": {
+        "light": true,
+        "italic": true
+      },
+      "fontResources": [
+        {
+          "name": "GeneralSans-Light.DM8dOCDz.woff2",
+          "transferSize": 300,
+          "decodedBodySize": 0
+        },
+        {
+          "name": "GeneralSans-MediumItalic.C3cYcTzO.woff2",
+          "transferSize": 300,
+          "decodedBodySize": 0
+        }
+      ],
+      "platformFonts": {
+        "light": [
+          {
+            "familyName": "General Sans Light",
+            "postScriptName": "GeneralSans-Light",
+            "isCustomFont": true,
+            "glyphCount": 12
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "General Sans Medium Italic",
+            "postScriptName": "GeneralSans-MediumItalic",
+            "isCustomFont": true,
+            "glyphCount": 29
+          }
+        ]
+      }
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "theme": "light",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "scrollWidth": 390,
+      "horizontalOverflow": 0,
+      "header": {
+        "top": 0,
+        "right": 390,
+        "bottom": 107.16,
+        "left": 0,
+        "width": 390,
+        "height": 107.16
+      },
+      "hero": {
+        "top": 107.16,
+        "right": 390,
+        "bottom": 581.06,
+        "left": 0,
+        "width": 390,
+        "height": 473.91
+      },
+      "main": {
+        "top": 107.16,
+        "right": 390,
+        "bottom": 581.06,
+        "left": 0,
+        "width": 390,
+        "height": 473.91
+      },
+      "title": {
+        "box": {
+          "top": 175.28,
+          "right": 370,
+          "bottom": 427.28,
+          "left": 20,
+          "width": 350,
+          "height": 252
+        },
+        "computed": {
+          "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+          "fontSize": "48px",
+          "lineHeight": "48px"
+        }
+      },
+      "lines": {
+        "light": {
+          "box": {
+            "top": 231.28,
+            "right": 366.17,
+            "bottom": 279.28,
+            "left": 20,
+            "width": 346.17,
+            "height": 48
+          },
+          "textRects": [
+            {
+              "top": 225.28,
+              "right": 284.58,
+              "bottom": 285.28,
+              "left": 20,
+              "width": 264.58,
+              "height": 60
+            }
+          ],
+          "lineCount": 1,
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "48px",
+            "fontWeight": "300",
+            "fontStyle": "normal",
+            "lineHeight": "48px",
+            "letterSpacing": "-1.68px",
+            "color": "rgb(15, 18, 25)",
+            "webkitFontSmoothing": "antialiased"
+          }
+        },
+        "italic": {
+          "box": {
+            "top": 279.28,
+            "right": 366.17,
+            "bottom": 375.28,
+            "left": 20,
+            "width": 346.17,
+            "height": 96
+          },
+          "textRects": [
+            {
+              "top": 273.28,
+              "right": 292.27,
+              "bottom": 333.28,
+              "left": 20,
+              "width": 272.27,
+              "height": 60
+            },
+            {
+              "top": 321.28,
+              "right": 311.66,
+              "bottom": 381.28,
+              "left": 20,
+              "width": 291.66,
+              "height": 60
+            }
+          ],
+          "lineCount": 2,
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "48px",
+            "fontWeight": "500",
+            "fontStyle": "italic",
+            "lineHeight": "48px",
+            "letterSpacing": "-1.92px",
+            "color": "rgb(15, 18, 25)",
+            "webkitFontSmoothing": "antialiased"
+          }
+        }
+      },
+      "meta": {
+        "top": 427.28,
+        "right": 370,
+        "bottom": 460.06,
+        "left": 20,
+        "width": 350,
+        "height": 32.78
+      },
+      "player": {
+        "top": 776,
+        "right": 378,
+        "bottom": 832,
+        "left": 12,
+        "width": 366,
+        "height": 56
+      },
+      "playerBar": {
+        "top": 776,
+        "right": 378,
+        "bottom": 832,
+        "left": 12,
+        "width": 366,
+        "height": 56
+      },
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      },
+      "fonts": [
+        {
+          "family": "General Sans",
+          "weight": "300",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "General Sans",
+          "weight": "500",
+          "style": "italic",
+          "status": "loaded"
+        },
+        {
+          "family": "GS Fallback",
+          "weight": "300",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "GS Fallback",
+          "weight": "500",
+          "style": "italic",
+          "status": "loaded"
+        }
+      ],
+      "fontChecks": {
+        "light": true,
+        "italic": true
+      },
+      "fontResources": [
+        {
+          "name": "GeneralSans-Light.DM8dOCDz.woff2",
+          "transferSize": 300,
+          "decodedBodySize": 0
+        },
+        {
+          "name": "GeneralSans-MediumItalic.C3cYcTzO.woff2",
+          "transferSize": 300,
+          "decodedBodySize": 0
+        }
+      ],
+      "platformFonts": {
+        "light": [
+          {
+            "familyName": "General Sans Light",
+            "postScriptName": "GeneralSans-Light",
+            "isCustomFont": true,
+            "glyphCount": 12
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "General Sans Medium Italic",
+            "postScriptName": "GeneralSans-MediumItalic",
+            "isCustomFont": true,
+            "glyphCount": 28
+          }
+        ]
+      }
+    },
+    "desktop-dark": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "theme": "dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900,
+        "dpr": 1
+      },
+      "scrollWidth": 1440,
+      "horizontalOverflow": 0,
+      "header": {
+        "top": 0,
+        "right": 1440,
+        "bottom": 65,
+        "left": 0,
+        "width": 1440,
+        "height": 65
+      },
+      "hero": {
+        "top": 65,
+        "right": 1440,
+        "bottom": 901,
+        "left": 0,
+        "width": 1440,
+        "height": 836
+      },
+      "main": {
+        "top": 65,
+        "right": 1440,
+        "bottom": 901,
+        "left": 0,
+        "width": 1440,
+        "height": 836
+      },
+      "title": {
+        "box": {
+          "top": 293.13,
+          "right": 1380,
+          "bottom": 626.66,
+          "left": 60,
+          "width": 1320,
+          "height": 333.53
+        },
+        "computed": {
+          "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+          "fontSize": "108.27px",
+          "lineHeight": "108.27px"
+        }
+      },
+      "lines": {
+        "light": {
+          "box": {
+            "top": 356.13,
+            "right": 1371.34,
+            "bottom": 464.39,
+            "left": 60,
+            "width": 1311.34,
+            "height": 108.27
+          },
+          "textRects": [
+            {
+              "top": 342.13,
+              "right": 656.8,
+              "bottom": 477.13,
+              "left": 60,
+              "width": 596.8,
+              "height": 135
+            }
+          ],
+          "lineCount": 1,
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "108.27px",
+            "fontWeight": "300",
+            "fontStyle": "normal",
+            "lineHeight": "108.27px",
+            "letterSpacing": "-3.78945px",
+            "color": "rgb(235, 239, 247)",
+            "webkitFontSmoothing": "antialiased"
+          }
+        },
+        "italic": {
+          "box": {
+            "top": 464.39,
+            "right": 1371.34,
+            "bottom": 572.66,
+            "left": 60,
+            "width": 1311.34,
+            "height": 108.27
+          },
+          "textRects": [
+            {
+              "top": 450.39,
+              "right": 1349.17,
+              "bottom": 585.39,
+              "left": 60,
+              "width": 1289.17,
+              "height": 135
+            }
+          ],
+          "lineCount": 1,
+          "computed": {
+            "fontFamily": "\"General Sans\", \"GS Fallback\", Arial, sans-serif",
+            "fontSize": "108.27px",
+            "fontWeight": "500",
+            "fontStyle": "italic",
+            "lineHeight": "108.27px",
+            "letterSpacing": "-4.3308px",
+            "color": "rgb(235, 239, 247)",
+            "webkitFontSmoothing": "antialiased"
+          }
+        }
+      },
+      "meta": {
+        "top": 757.67,
+        "right": 796,
+        "bottom": 792,
+        "left": 60,
+        "width": 736,
+        "height": 34.33
+      },
+      "player": {
+        "top": 816,
+        "right": 1416,
+        "bottom": 876,
+        "left": 1016,
+        "width": 400,
+        "height": 60
+      },
+      "playerBar": {
+        "top": 816,
+        "right": 1416,
+        "bottom": 876,
+        "left": 1016,
+        "width": 400,
+        "height": 60
+      },
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      },
+      "fonts": [
+        {
+          "family": "General Sans",
+          "weight": "300",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "General Sans",
+          "weight": "500",
+          "style": "italic",
+          "status": "loaded"
+        },
+        {
+          "family": "GS Fallback",
+          "weight": "300",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "GS Fallback",
+          "weight": "500",
+          "style": "italic",
+          "status": "loaded"
+        }
+      ],
+      "fontChecks": {
+        "light": true,
+        "italic": true
+      },
+      "fontResources": [
+        {
+          "name": "GeneralSans-Light.DM8dOCDz.woff2",
+          "transferSize": 300,
+          "decodedBodySize": 0
+        },
+        {
+          "name": "GeneralSans-MediumItalic.C3cYcTzO.woff2",
+          "transferSize": 300,
+          "decodedBodySize": 0
+        }
+      ],
+      "platformFonts": {
+        "light": [
+          {
+            "familyName": "General Sans Light",
+            "postScriptName": "GeneralSans-Light",
+            "isCustomFont": true,
+            "glyphCount": 12
+          }
+        ],
+        "italic": [
+          {
+            "familyName": "General Sans Medium Italic",
+            "postScriptName": "GeneralSans-MediumItalic",
+            "isCustomFont": true,
+            "glyphCount": 29
+          }
+        ]
+      }
+    }
+  },
+  "sweep": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "fontSize": "108.27px",
+      "lightLines": 1,
+      "italicLines": 1,
+      "lightWidth": 1311.34,
+      "italicWidth": 1311.34,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 1280,
+      "height": 1000,
+      "fontSize": "96.256px",
+      "lightLines": 1,
+      "italicLines": 1,
+      "lightWidth": 1169.94,
+      "italicWidth": 1169.94,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 1024,
+      "height": 1000,
+      "fontSize": "77.0048px",
+      "lightLines": 1,
+      "italicLines": 1,
+      "lightWidth": 935.94,
+      "italicWidth": 935.94,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 900,
+      "height": 1000,
+      "fontSize": "67.68px",
+      "lightLines": 1,
+      "italicLines": 1,
+      "lightWidth": 822.59,
+      "italicWidth": 822.59,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 834,
+      "height": 1000,
+      "fontSize": "62.7168px",
+      "lightLines": 1,
+      "italicLines": 1,
+      "lightWidth": 762.27,
+      "italicWidth": 762.27,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 768,
+      "height": 1000,
+      "fontSize": "57.7536px",
+      "lightLines": 1,
+      "italicLines": 1,
+      "lightWidth": 701.95,
+      "italicWidth": 701.95,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 700,
+      "height": 844,
+      "fontSize": "52.64px",
+      "lightLines": 1,
+      "italicLines": 1,
+      "lightWidth": 639.8,
+      "italicWidth": 639.8,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 640,
+      "height": 844,
+      "fontSize": "48.128px",
+      "lightLines": 1,
+      "italicLines": 1,
+      "lightWidth": 584.97,
+      "italicWidth": 584.97,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 600,
+      "height": 844,
+      "fontSize": "48px",
+      "lightLines": 1,
+      "italicLines": 2,
+      "lightWidth": 548.17,
+      "italicWidth": 548.17,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 520,
+      "height": 844,
+      "fontSize": "48px",
+      "lightLines": 1,
+      "italicLines": 2,
+      "lightWidth": 474.58,
+      "italicWidth": 474.58,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "fontSize": "48px",
+      "lightLines": 1,
+      "italicLines": 2,
+      "lightWidth": 386.17,
+      "italicWidth": 386.17,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "fontSize": "48px",
+      "lightLines": 1,
+      "italicLines": 2,
+      "lightWidth": 346.17,
+      "italicWidth": 346.17,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "fontSize": "48px",
+      "lightLines": 1,
+      "italicLines": 2,
+      "lightWidth": 316.17,
+      "italicWidth": 316.17,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "fontSize": "48px",
+      "lightLines": 1,
+      "italicLines": 3,
+      "lightWidth": 276.17,
+      "italicWidth": 276.17,
+      "horizontalOverflow": 0,
+      "checks": {
+        "titleBelowHeader": true,
+        "titleInsideViewportHorizontally": true,
+        "textInsideHero": true,
+        "noHorizontalOverflow": true,
+        "titleDoesNotOverlapPlayer": true,
+        "metaDoesNotOverlapPlayer": true
+      }
+    }
+  ]
+}
