@@ -6,7 +6,7 @@
 
 - **Astro 7**（靜態輸出、內容集合、`astro:assets` 圖片處理）
 - **MDX**：長文與需要元件的文章
-- **Astro Fonts**：Atkinson 自託管，中文字體以 `fallbacks` 指定（PingFang TC / Microsoft JhengHei / Noto Sans TC）
+- **字體**：[`src/styles/typography.css`](src/styles/typography.css) 集中管理；拉丁 General Sans、中文完整 Noto Sans CJK TC／SC（PingFang 優先）、日文 Zen Old Mincho。本站版面使用字體全部自託管，沒有 Google Fonts／Fontshare 等外部字體請求；Spotify 嵌入播放器的介面字體由 Spotify 提供。`/typography-test/` 是 noindex 的獨立研究頁，不列入 sitemap。
 - 沒有前端框架；只有少量原生腳本（主題切換、圖片燈箱、音樂播放器、頁面轉場）
 
 ## 目錄結構
@@ -50,7 +50,7 @@ draft: false              # 選填，true 時不會出現在任何產物
 lang: zh-Hant             # 選填，文章語言與站點不同時使用
 ```
 
-`draft: true` 的文章不會進入列表、RSS、sitemap 或建置結果。
+`draft: true` 的文章不會進入列表、RSS、sitemap 或建置結果。`lang` 可使用 `zh-Hant`、`zh-Hans`、`ja` 或 `en`；未設定時沿用站點預設的 `zh-Hant`。文章頁以該值設定文件與文章語言，站點導覽、Footer 與播放器維持 `zh-Hant`。
 
 ## 站點配置與擴充
 

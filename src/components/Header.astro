@@ -4,9 +4,9 @@ import { withBase } from "../lib/url";
 import HeaderLink from "./HeaderLink.astro";
 ---
 
-<header>
+<header lang="zh-Hant">
 	<div class="bar">
-		<a class="brand" href={withBase("/")}>
+		<a class="brand" href={withBase("/")} lang="en">
 			<span class="brand-mark" aria-hidden="true"></span>
 			<span>{SITE_TITLE}</span>
 		</a>

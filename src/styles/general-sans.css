@@ -1,8 +1,9 @@
 /*
-  Shared General Sans faces for the typography-led hero work.
-  Imported by HeroTitle.astro, so only pages using that component receive
-  these declarations. The two font files are the real 300 normal and
-  500 italic faces from Fontshare.
+  General Sans faces for the standalone typography-test.astro page.
+  Production pages declare the complete General Sans family in
+  src/styles/typography.css; HeroTitle uses that global stack. The two font
+  files here are the real 300 normal and 500 italic faces from Fontshare; the
+  test page supplements 400/500 normal through its own comparison links.
 */
 
 @font-face {
@@ -24,9 +25,9 @@
 }
 
 /*
-  The reference stack names a "GS Fallback" family. Alias the local Arial
-  faces instead of shipping another font file; the italic line keeps an
-  actual italic fallback if General Sans ever fails to load.
+  The standalone test page's reference stack names a "GS Fallback" family.
+  Alias the local Arial faces instead of shipping another font file; the
+  italic line keeps an actual italic fallback if General Sans fails to load.
 */
 @font-face {
   font-family: "GS Fallback";

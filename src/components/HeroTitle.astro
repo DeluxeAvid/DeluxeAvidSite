@@ -1,6 +1,4 @@
 ---
-import "../styles/general-sans.css";
-
 interface Props {
   first: string;
   second: string;
@@ -20,7 +18,7 @@ const { first, second, id } = Astro.props;
     margin: 0;
     padding: var(--hero-title-padding, 0);
     color: inherit;
-    font-family: "General Sans", "GS Fallback", Arial, sans-serif;
+    font-family: var(--font-sans);
     font-size: var(--hero-size, clamp(3rem, 7.52vw, 108.27px));
     font-weight: 300;
     line-height: var(--hero-leading, 1);

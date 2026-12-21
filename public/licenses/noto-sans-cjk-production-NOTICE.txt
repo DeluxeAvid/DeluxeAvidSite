@@ -1,0 +1,37 @@
+Noto Sans CJK TC / SC — production subsets for Okuime's Home
+Copyright (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name "Source".
+Noto is a trademark of Google LLC.
+
+License: SIL Open Font License, Version 1.1.
+Full license text: ./noto-sans-cjk-OFL.txt
+
+Source project: https://github.com/notofonts/noto-cjk
+Source release: Noto Sans CJK Version 2.004 (notofonts/noto-cjk)
+Source files:
+- NotoSansCJKtc-VF.ttf
+  SHA-256: 6b40dd16cf1b73b5a7a0ed2472d641b60e3e85e87211abd20009f67d841425da
+  Size: 36,143,328 bytes
+- NotoSansCJKsc-VF.ttf
+  SHA-256: 990c807e79c25662a5a9ecf7f971baeb2bf2eab9a559e5ecf15cdfdb8561d21f
+  Size: 36,144,788 bytes
+
+Production subsets in src/assets/fonts/noto-sans-cjk/:
+- NotoSansCJKtc-VF.woff2
+  SHA-256: bc40533b1fdc60ea3b96a69ccee3d65db765c9da8bb5f31d74f5106d3c3bf44c
+  Size: 1,042,788 bytes
+- NotoSansCJKsc-VF.woff2
+  SHA-256: ad3fa3ac10d287d6be04794fbc960a9eecf6edc5d57970774557c6ecd774dfb0
+  Size: 1,042,120 bytes
+
+What was changed:
+The complete Noto Sans CJK TC and SC variable fonts were subset with fontTools
+4.69.1 to the characters required by the production site content (2,028 unique
+characters including ASCII; see production-characters.txt). All characters
+present in the complete Noto CJK cmap were retained. The wght axis and layout
+features, including locl and palt, were preserved. The original 36 MB files are
+not included in this repository. The Reserved Font Name "Source" is not used by
+these subsets.
+
+These files are used by src/styles/typography.css as the Traditional Chinese and
+Simplified Chinese base fonts. They are not the Google Fonts region-specific
+Noto Sans TC / SC distributions.

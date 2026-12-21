@@ -13,6 +13,8 @@ const basePost = z.object({
 	updatedDate: z.coerce.date().optional(),
 	// Drafts are excluded from listings, feeds and the sitemap.
 	draft: z.boolean().default(false),
+	// Primary writing language; falls back to the site default (Traditional Chinese).
+	lang: z.enum(["zh-Hant", "zh-Hans", "ja", "en"]).default("zh-Hant"),
 });
 
 const blog = defineCollection({

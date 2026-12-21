@@ -2,16 +2,29 @@
 
 Source: [General Sans — Fontshare](https://www.fontshare.com/fonts/general-sans)
 
-The two WOFF2 files in this directory are copied unmodified from the official
+All files in this directory are unmodified WOFF2 files from the official
 Fontshare `GeneralSans_Complete` package:
 
-- `GeneralSans-Light.woff2` — weight 300, normal
-- `GeneralSans-MediumItalic.woff2` — weight 500, italic
+| File | Weight | Style |
+|---|---:|---|
+| `GeneralSans-Light.woff2` | 300 | normal |
+| `GeneralSans-Regular.woff2` | 400 | normal |
+| `GeneralSans-Medium.woff2` | 500 | normal |
+| `GeneralSans-Semibold.woff2` | 600 | normal |
+| `GeneralSans-Bold.woff2` | 700 | normal |
+| `GeneralSans-Italic.woff2` | 400 | italic |
+| `GeneralSans-MediumItalic.woff2` | 500 | italic |
 
-They are shared by the homepage hero and the standalone `hero-typography`
-prototype through `src/styles/general-sans.css` and `HeroTitle.astro`. The
-family is declared as `"General Sans"` with an explicit weight and style for
-each file, so the italic line resolves to the real Medium Italic file rather
-than a synthesized oblique.
+The Light 300 and Medium Italic 500 faces were already used by the homepage
+hero. The missing regular/medium/semibold/bold normal faces and the true body
+italic were added for the global multilingual system so that English text does
+not depend on browser-synthesized weights.
 
-The Fontshare license is included at `public/licenses/general-sans-ffl.txt`.
+Production pages declare this family in
+[`src/styles/typography.css`](../../../styles/typography.css) and select it
+first for Latin text. The standalone typography test page still uses
+[`src/styles/general-sans.css`](../../../styles/general-sans.css) for its own
+comparison layout.
+
+The Fontshare license is included at
+[`public/licenses/general-sans-ffl.txt`](../../../../public/licenses/general-sans-ffl.txt).

@@ -1,0 +1,34 @@
+Noto Sans CJK TC / SC — test subsets for typography-test.astro
+Copyright (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name "Source".
+Noto is a trademark of Google LLC.
+
+License: SIL Open Font License, Version 1.1.
+Full license text: ./noto-sans-cjk-OFL.txt
+
+Source project:
+https://github.com/notofonts/noto-cjk
+Source files (Sans/Variable/TTF):
+- NotoSansCJKtc-VF.ttf — https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/Variable/TTF/NotoSansCJKtc-VF.ttf
+  SHA-256: 6b40dd16cf1b73b5a7a0ed2472d641b60e3e85e87211abd20009f67d841425da
+  Size: 36,143,328 bytes
+- NotoSansCJKsc-VF.ttf — https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/Variable/TTF/NotoSansCJKsc-VF.ttf
+  SHA-256: 990c807e79c25662a5a9ecf7f971baeb2bf2eab9a559e5ecf15cdfdb8561d21f
+  Size: 36,144,788 bytes
+
+Test subsets included in src/assets/fonts/typography-test/:
+- noto-sans-cjk-tc-test.woff2
+  SHA-256: 00908c36defc61c1110735ce730e7e694c4f46f0c9f1730571bf90f31adf4673
+  Size: 215,996 bytes
+- noto-sans-cjk-sc-test.woff2
+  SHA-256: ddfe9d871ddcd353d8c9eaefdc7afcd0bbbf9d92f05321d35cf2de701f55dc39
+  Size: 215,712 bytes
+
+What was changed:
+The complete Noto Sans CJK TC and SC variable fonts were subset with fontTools 4.69.1
+to the 426 code points used by the typography-test.astro candidate samples, plus ASCII.
+The wght axis (100–900) and layout features (including locl and palt) were preserved;
+the test page exposes weights 300–700. Each subset contains 1,150 glyphs.
+The original 36 MB files are not included in this repository.
+The Reserved Font Name "Source" is not used by these subsets.
+These files are for the standalone typography test page only and are not part of the
+production website's global font stack.

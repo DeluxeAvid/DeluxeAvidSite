@@ -1,12 +1,12 @@
 ---
-// Import the global.css file here so that it is included on
+// Import the global typography and page CSS here so that they are included on
 // all pages through the use of the <BaseHead /> component.
+import '../styles/typography.css';
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/og-default.png';
 import { SITE_TITLE } from '../consts';
 import { withBase } from '../lib/url';
-import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 
 interface Props {
@@ -14,6 +14,7 @@ interface Props {
 	description: string;
 	image?: ImageMetadata;
 	type?: 'website' | 'article';
+	lang?: 'zh-Hant' | 'zh-Hans' | 'ja' | 'en';
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -23,7 +24,16 @@ const {
 	description,
 	image = FallbackImage,
 	type = 'website',
+	lang = 'zh-Hant',
 } = Astro.props;
+
+const OG_LOCALES = {
+	'zh-Hant': 'zh_TW',
+	'zh-Hans': 'zh_CN',
+	ja: 'ja_JP',
+	en: 'en_US',
+} as const;
+const ogLocale = OG_LOCALES[lang];
 
 const pageTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 const socialImage = new URL(image.src, Astro.url);
@@ -42,12 +52,6 @@ const socialImage = new URL(image.src, Astro.url);
 	href={new URL(withBase('/rss.xml'), Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-	rel="stylesheet"
-	href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Zen+Old+Mincho:wght@400&display=swap"
-/>
 <ClientRouter />
 
 <script is:inline>
@@ -73,8 +77,6 @@ const socialImage = new URL(image.src, Astro.url);
   })();
 </script>
 
-<Font cssVariable="--font-atkinson" preload />
-
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
 
@@ -86,7 +88,7 @@ const socialImage = new URL(image.src, Astro.url);
 <meta property="og:type" content={type} />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:site_name" content={SITE_TITLE} />
-<meta property="og:locale" content="zh_TW" />
+<meta property="og:locale" content={ogLocale} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImage} />

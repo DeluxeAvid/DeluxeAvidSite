@@ -7,13 +7,13 @@ const year = new Date().getFullYear();
 const inscription = "人生のすべては時間で測ることはできない。";
 ---
 
-<footer class="site-footer" data-site-footer>
+<footer class="site-footer" data-site-footer lang="zh-Hant">
 	<div class="stage" data-footer-stage>
 		<canvas class="particles" data-footer-particles aria-hidden="true"></canvas>
 
 		<div class="stage-inner">
-			<p class="inscription">{inscription}</p>
-			<p class="site-name">{SITE_TITLE}</p>
+			<p class="inscription" lang="ja">{inscription}</p>
+			<p class="site-name" lang="en">{SITE_TITLE}</p>
 		</div>
 	</div>
 
@@ -44,7 +44,7 @@ const inscription = "人生のすべては時間で測ることはできない�
 
 		<hr class="divider" />
 
-		<p class="copyright">© {year} {SITE_AUTHOR}</p>
+		<p class="copyright" lang="en">© {year} {SITE_AUTHOR}</p>
 	</div>
 </footer>
 
@@ -434,7 +434,6 @@ const inscription = "人生のすべては時間で測ることはできない�
 			transparent 70%
 		);
 		color: var(--footer-gold);
-		font-family: "Zen Old Mincho", serif;
 		font-style: normal;
 		font-weight: 400;
 		letter-spacing: 0.5px;
@@ -472,6 +471,7 @@ const inscription = "人生のすべては時間で測ることはできない�
 		max-width: 100%;
 		margin: 0;
 		color: var(--footer-gold);
+		font-family: var(--font-ja);
 		font-size: clamp(32px, 3.6vw, 42px);
 		font-weight: 400;
 		line-height: 1.5;

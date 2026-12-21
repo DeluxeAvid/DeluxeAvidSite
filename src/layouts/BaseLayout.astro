@@ -12,6 +12,7 @@ interface Props {
     variant?: 'default' | 'wide';
     type?: 'website' | 'article';
     image?: ImageMetadata;
+    lang?: 'zh-Hant' | 'zh-Hans' | 'ja' | 'en';
 }
 
 const {
@@ -20,17 +21,19 @@ const {
     variant = 'default',
     type = 'website',
     image,
+    lang = 'zh-Hant',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="zh-Hant">
+<html lang={lang}>
     <head>
         <BaseHead
             title={title}
             description={description}
             type={type}
             image={image}
+            lang={lang}
         />
     </head>
     <body>

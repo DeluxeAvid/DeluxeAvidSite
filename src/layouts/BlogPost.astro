@@ -8,7 +8,7 @@ import BaseLayout from './BaseLayout.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, lang } = Astro.props;
 ---
 
 <BaseLayout
@@ -17,15 +17,16 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
     variant="wide"
     type="article"
     image={heroImage}
+    lang={lang}
 >
-    <article>
+    <article lang={lang}>
         <div class="hero-image">
             {heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
         </div>
 
         <div class="prose">
             <div class="title">
-                <div class="date">
+                <div class="date" lang="zh-Hant">
                     <FormattedDate date={pubDate} />
                     {updatedDate && (
                         <div class="last-updated-on">
@@ -37,7 +38,9 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
                 <hr />
             </div>
 
-            <slot />
+            <div class="article-body">
+                <slot />
+            </div>
         </div>
     </article>
 </BaseLayout>

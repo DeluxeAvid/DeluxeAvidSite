@@ -6,6 +6,7 @@
 -->
 <div
   class="music-player"
+  lang="zh-Hant"
   transition:persist="music-player"
   data-expanded="false"
 >
@@ -256,10 +257,8 @@
     --mp-warm-white: #f5f3ee;
     --mp-soft-gray: #a5aa9f;
     --mp-divider: #42483e;
-    --mp-display: "Oswald", "Arial Narrow", Arial, sans-serif;
-    --mp-ui:
-      var(--font-atkinson), "Noto Sans TC", "PingFang TC",
-      "Microsoft JhengHei", sans-serif;
+    --mp-display: var(--font-latin), var(--font-zh-hant);
+    --mp-ui: var(--font-latin), var(--font-zh-hant);
     --mp-bar-width: min(400px, calc(100vw - 32px));
     --mp-panel-width: min(720px, calc(100vw - 32px));
     --mp-bar-radius: 18px;

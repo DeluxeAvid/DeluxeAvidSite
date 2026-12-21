@@ -1,0 +1,137 @@
+/*
+  Global multilingual typography for Okuime's Home.
+
+  General Sans is the Latin family. Chinese is routed to an Apple, complete
+  Noto CJK, Microsoft, or generic fallback stack by language; Japanese gets
+  Zen Old Mincho only in explicitly marked Japanese scopes.
+
+  The Noto CJK files are production subsets generated from the complete OFL
+  language-specific variable fonts. See
+  src/assets/fonts/noto-sans-cjk/README.md and public/licenses/.
+*/
+
+@font-face {
+	font-family: "General Sans";
+	src: url("../assets/fonts/general-sans/GeneralSans-Light.woff2") format("woff2");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "General Sans";
+	src: url("../assets/fonts/general-sans/GeneralSans-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "General Sans";
+	src: url("../assets/fonts/general-sans/GeneralSans-Medium.woff2") format("woff2");
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "General Sans";
+	src: url("../assets/fonts/general-sans/GeneralSans-Semibold.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "General Sans";
+	src: url("../assets/fonts/general-sans/GeneralSans-Bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "General Sans";
+	src: url("../assets/fonts/general-sans/GeneralSans-Italic.woff2") format("woff2");
+	font-weight: 400;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "General Sans";
+	src: url("../assets/fonts/general-sans/GeneralSans-MediumItalic.woff2") format("woff2");
+	font-weight: 500;
+	font-style: italic;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Noto Sans CJK TC";
+	src: url("../assets/fonts/noto-sans-cjk/NotoSansCJKtc-VF.woff2") format("woff2");
+	font-weight: 300 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Noto Sans CJK SC";
+	src: url("../assets/fonts/noto-sans-cjk/NotoSansCJKsc-VF.woff2") format("woff2");
+	font-weight: 300 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Zen Old Mincho";
+	src: url("../assets/fonts/zen-old-mincho/ZenOldMincho-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	/*
+	  This internal prefix has no generic family on purpose. A generic family
+	  here would precede the CJK stacks and make Chinese text fall back before
+	  it ever reaches PingFang or Noto.
+	*/
+	--font-latin: "General Sans", Arial, "Helvetica Neue";
+	--font-sans: var(--font-latin), sans-serif;
+	--font-zh-hant:
+		"PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+	--font-zh-hans:
+		"PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+	--font-ja:
+		"Zen Old Mincho", "Noto Serif CJK JP", "Hiragino Mincho ProN",
+		"Yu Mincho", "PMingLiU", serif;
+}
+
+/*
+  The default is Traditional Chinese, matching the site's default document
+  language. Latin text always asks for General Sans first, so an English word
+  inside a Chinese article does not switch to the CJK family's Latin glyphs.
+
+  Language changes are applied to explicit language roots (html, article,
+  local lang spans). This avoids setting font-family on every descendant and
+  keeps browser defaults such as monospace code intact.
+*/
+html {
+	font-family: var(--font-latin), var(--font-zh-hant);
+}
+
+[lang="zh-Hant"] {
+	font-family: var(--font-latin), var(--font-zh-hant);
+}
+
+[lang="zh-Hans"] {
+	font-family: var(--font-latin), var(--font-zh-hans);
+}
+
+[lang="ja"] {
+	font-family: var(--font-latin), var(--font-ja);
+}
+
+[lang="en"] {
+	font-family: var(--font-latin), "Noto Sans CJK TC", sans-serif;
+}

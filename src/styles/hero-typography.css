@@ -60,7 +60,7 @@ main:has(> .hero-prototype) {
   gap: 0.35rem 1rem;
   padding-bottom: clamp(0.8rem, 1.5vw, 1rem);
   border-bottom: 1px solid var(--hero-rule);
-  font-family: var(--font-atkinson);
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 400;
   line-height: 1.4;
@@ -101,7 +101,7 @@ main:has(> .hero-prototype) {
   padding-top: 0.9rem;
   border-top: 1px solid var(--hero-rule);
   color: var(--hero-muted);
-  font-family: var(--font-atkinson);
+  font-family: var(--font-sans);
   font-size: 0.74rem;
   line-height: 1.6;
   letter-spacing: 0.02em;
