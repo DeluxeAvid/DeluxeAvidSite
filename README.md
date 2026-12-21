@@ -84,5 +84,6 @@ python scripts/generate-brand-assets.py
 
 ## 相關文件
 
+- [typography-production-implementation-report.md](typography-production-implementation-report.md)：2026-12-21 全局字體系統實作、驗證與部署報告
 - `AGENTS.md`：協作方式、DOCX 排版規範與驗證要求
 - `docs/project-history/`：階段性成果與後續規劃
