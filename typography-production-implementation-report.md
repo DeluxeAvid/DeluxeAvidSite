@@ -192,7 +192,7 @@
 - Workflow：`Deploy Astro site to GitHub Pages`，run #[23](https://github.com/DeluxeAvid/DeluxeAvidSite/actions/runs/50806122343)。
 - 狀態：**Success**；build 26s、deploy 9s，總計 1m5s。有 2 個非阻斷的 Node.js 20 deprecation annotations，沒有失敗。
 - 線上檢查：首頁、`/blog/chou-chou-yu-de-kuai-jie-shua-fa/`、`/typography-test/` 與線上 sitemap 均正常；線上字體檔與 `BaseLayout.zEK7Ukai.css` 已更新。正式站字體請求只來自 `deluxeavid.github.io`（Spotify iframe 除外）。
-- 線上 sitemap 仍為 21 個 URL且不含 `/typography-test/`；測試頁仍為 `noindex, nofollow`。
+- 線上 sitemap 仍為 21 個 URL 且不含 `/typography-test/`；測試頁仍為 `noindex, nofollow`。
 
 ## F. 未完成事項
 
@@ -201,11 +201,14 @@
 
 ## G. Git 資訊
 
-- Commit Hash：`5ce09480e12a4621a626af11af91da339b753d4d`
-- Commit Message：`feat(typography): implement global multilingual font system`
+- 實作 commit：`5ce09480e12a4621a626af11af91da339b753d4d`
+  - Message：`feat(typography): implement global multilingual font system`
+  - GitHub Actions：Success — [run 50806122343](https://github.com/DeluxeAvid/DeluxeAvidSite/actions/runs/50806122343)；workflow `Deploy Astro site to GitHub Pages`，#23；build 26s、deploy 9s、合計 1m5s。
+- 報告 docs commit：`6b40d30728e8d6ffccccce300996884a9b366bc9`
+  - Message：`docs(typography): add production implementation report`
+  - GitHub Actions：Success — [run 50806974870](https://github.com/DeluxeAvid/DeluxeAvidSite/actions/runs/50806974870)；workflow #24；合計 1m2s。
 - Branch：`master`
-- Push 狀態：已推送至 `origin/master`；遠端 HEAD 與本地一致。
-- GitHub Actions：Success — [run 50806122343](https://github.com/DeluxeAvid/DeluxeAvidSite/actions/runs/50806122343)；workflow `Deploy Astro site to GitHub Pages`，#23。
+- Push 狀態：上述 commit 均已推送至 `origin/master`；遠端 HEAD 與本地一致。
 - 正式網站 URL：https://deluxeavid.github.io/DeluxeAvidSite/
-- 本報告會在實作 commit 之後以獨立的 docs commit 加入版本庫；實作 commit 與線上部署驗證以上述資料為準。
+- 本報告最初由報告 docs commit 加入版本庫；此後若只有報告文字最終化，見 Git history。
 - 未提交的無關工作樹變更：`AGENTS.md`、`docs/word-to-mdx-guide.md`、`scripts/word-to-mdx.py`、`src/components/BilibiliEmbed.astro`。
