@@ -13,6 +13,7 @@ interface Props {
     type?: 'website' | 'article';
     image?: ImageMetadata;
     lang?: 'zh-Hant' | 'zh-Hans' | 'ja' | 'en';
+    headerOverlay?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
     type = 'website',
     image,
     lang = 'zh-Hant',
+    headerOverlay = false,
 } = Astro.props;
 ---
 
@@ -37,7 +39,9 @@ const {
         />
     </head>
     <body>
-        <Header />
+        <!-- Invisible scroll marker: it leaves the viewport once the page scrolls. -->
+        <div class="nav-sentinel" data-nav-sentinel aria-hidden="true"></div>
+        <Header overlay={headerOverlay} />
         <main class={variant}>
             <slot />
         </main>
@@ -45,3 +49,15 @@ const {
         <MusicPlayer />
     </body>
 </html>
+
+<style>
+    .nav-sentinel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1px;
+        height: 24px;
+        opacity: 0;
+        pointer-events: none;
+    }
+</style>
