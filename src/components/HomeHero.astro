@@ -12,9 +12,6 @@ interface Props {
 
 const { first, second } = Astro.props;
 
-// Single shared atmosphere image for the navigation and hero region.
-const atmosphereImage = withBase("/images/backgrounds/homepage-header.webp");
-
 // Astro runs commands from the project root; read the source images at build time.
 const marqueeDir = join(process.cwd(), "public", "images", "hero-marquee");
 
@@ -47,23 +44,8 @@ const eagerCount = 4;
 ---
 
 <section class="home-hero" aria-labelledby="home-hero-title" data-home-hero>
-  <div class="home-hero__stage">
-    <div class="home-hero__atmosphere" aria-hidden="true">
-      <img
-        class="home-hero__atmosphere-image"
-        src={atmosphereImage}
-        width="2048"
-        height="1280"
-        alt=""
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </div>
-
-    <div class="home-hero__inner">
-      <HeroTitle id="home-hero-title" first={first} second={second} />
-    </div>
+  <div class="home-hero__inner">
+    <HeroTitle id="home-hero-title" first={first} second={second} />
   </div>
 
   {
@@ -105,98 +87,19 @@ const eagerCount = 4;
     --hero-size: clamp(2.75rem, 6.65vw, 108.27px);
     --hero-leading: 1;
     --hero-gutter: clamp(1rem, 3vw, 3rem);
-    --hero-pad-top: clamp(2.5rem, 5.5svh, 4rem);
-    --hero-pad-bottom: clamp(2.5rem, 6svh, 4.5rem);
     --hero-band-height: clamp(19rem, 30vw, 27rem);
     --hero-band-overlap: calc(var(--hero-size) * 0.7);
+    --hero-band-fade: calc(var(--hero-size) * 1.25);
     --hero-marquee-gap: clamp(0.75rem, 1.5vw, 1.25rem);
     --hero-marquee-duration: 80s;
-
-    /* Atmosphere controls. Adjust these to retune the shared header/hero image. */
-    --hero-atmosphere-position: 50% 44%;
-    --hero-atmosphere-scrim-opacity: 0.62;
-    --hero-atmosphere-top-strength: 0.48;
-    --hero-atmosphere-side-strength: 0.36;
-    --hero-atmosphere-fade: clamp(5.5rem, 14svh, 8.5rem);
-    --hero-atmosphere-ink: #f6f2ea;
 
     position: relative;
     isolation: isolate;
     width: 100vw;
     margin-inline: calc(50% - 50vw);
-    padding-block: var(--hero-pad-top) var(--hero-pad-bottom);
+    padding-block: clamp(2.5rem, 5.5svh, 4rem) clamp(2.5rem, 6svh, 4.5rem);
     box-sizing: border-box;
     overflow-x: clip;
-    color: var(--hero-atmosphere-ink);
-  }
-
-  .home-hero__stage {
-    position: relative;
-  }
-
-  /*
-    One shared backdrop for the navigation bar and the hero title. It starts at
-    the top of the page (behind the sticky header) and is masked below the
-    title, so the atmosphere dissolves into the marquee instead of ending at a
-    hard rectangle.
-  */
-  .home-hero__atmosphere {
-    position: absolute;
-    z-index: 1;
-    top: calc(
-      -1 * (var(--site-header-height, 4rem) + var(--hero-pad-top))
-    );
-    right: 0;
-    bottom: calc(-1 * var(--hero-atmosphere-fade));
-    left: 0;
-    overflow: hidden;
-    background-color: #090d15;
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 calc(100% - var(--hero-atmosphere-fade)),
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      #000 calc(100% - var(--hero-atmosphere-fade)),
-      transparent 100%
-    );
-  }
-
-  .home-hero__atmosphere-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    max-width: none;
-    height: 100%;
-    border-radius: 0;
-    object-fit: cover;
-    object-position: var(--hero-atmosphere-position);
-    user-select: none;
-  }
-
-  /* Independent scrim: base darkness, top nav contrast and left title contrast. */
-  .home-hero__atmosphere::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background-color: rgb(
-      7 10 16 / var(--hero-atmosphere-scrim-opacity)
-    );
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgb(5 8 13 / var(--hero-atmosphere-top-strength)) 0%,
-        transparent 24%
-      ),
-      linear-gradient(
-        90deg,
-        rgb(5 8 13 / var(--hero-atmosphere-side-strength)) 0%,
-        transparent 62%
-      );
-    pointer-events: none;
   }
 
   .home-hero__inner {
@@ -212,11 +115,31 @@ const eagerCount = 4;
 
   .home-hero__marquee {
     position: relative;
-    z-index: 0;
+    z-index: 1;
     width: 100%;
     height: var(--hero-band-height);
     margin-top: calc(var(--hero-band-overlap) * -1);
     overflow: hidden;
+  }
+
+  /*
+    The images are pulled up underneath the last line of the title, and this
+    page-colored veil keeps that overlap readable in both color themes.
+  */
+  .home-hero__marquee::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: var(--hero-band-fade);
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--page-bg) 88%, transparent) 0%,
+      color-mix(in srgb, var(--page-bg) 76%, transparent) 40%,
+      color-mix(in srgb, var(--page-bg) 45%, transparent) 68%,
+      transparent 100%
+    );
+    pointer-events: none;
   }
 
   /*
@@ -262,14 +185,12 @@ const eagerCount = 4;
 
   @media (max-width: 720px) {
     .home-hero {
-      --hero-pad-top: 2rem;
-      --hero-pad-bottom: 2.5rem;
       --hero-band-height: clamp(13rem, 38svh, 20rem);
       --hero-band-overlap: calc(var(--hero-size) * 0.5);
       --hero-marquee-gap: 0.65rem;
       --hero-marquee-duration: 60s;
-      --hero-atmosphere-position: 46% 38%;
-      --hero-atmosphere-fade: clamp(4.5rem, 12svh, 6.5rem);
+
+      padding-block: 2rem 2.5rem;
     }
   }
 

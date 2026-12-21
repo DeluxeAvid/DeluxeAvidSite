@@ -3,19 +3,25 @@ import { NAV_ITEMS, SITE_TITLE } from "../consts";
 import { withBase } from "../lib/url";
 import HeaderLink from "./HeaderLink.astro";
 
-interface Props {
-	/** Render the bar transparently over the home page atmosphere. */
-	overlay?: boolean;
-}
-
-const { overlay = false } = Astro.props;
+const navBackgroundImage = withBase(
+	"/images/backgrounds/homepage-header.webp",
+);
 ---
 
-<header
-	lang="zh-Hant"
-	class:list={["site-header", { "site-header--overlay": overlay }]}
-	data-site-header
->
+<header lang="zh-Hant" class="site-header" data-site-header>
+	<div class="site-header__background" aria-hidden="true">
+		<img
+			class="site-header__background-image"
+			src={navBackgroundImage}
+			width="2048"
+			height="1280"
+			alt=""
+			loading="eager"
+			fetchpriority="high"
+			decoding="async"
+		/>
+	</div>
+
 	<div class="bar">
 		<a class="brand" href={withBase("/")} lang="en">
 			<span class="brand-mark" aria-hidden="true"></span>
@@ -135,34 +141,11 @@ const { overlay = false } = Astro.props;
 			const controller = new AbortController();
 			const { signal } = controller;
 
-			function syncHeaderHeight() {
-				const height = header.getBoundingClientRect().height;
-
-				if (height > 0) {
-					document.documentElement.style.setProperty(
-						"--site-header-height",
-						`${height}px`,
-					);
-				}
-			}
-
-			/*
-			 * The home atmosphere starts behind the header. When the mobile menu
-			 * expands the header, this variable keeps the shared background
-			 * anchored to the top of the page instead of jumping.
-			 */
-			let resizeObserver: ResizeObserver | null = null;
-
-			if ("ResizeObserver" in window) {
-				resizeObserver = new ResizeObserver(syncHeaderHeight);
-				resizeObserver.observe(header);
-			} else {
-				window.addEventListener("resize", syncHeaderHeight, { signal });
-			}
-
-			syncHeaderHeight();
-
 			function setScrolled(scrolled: boolean) {
+				if (header.hasAttribute("data-scrolled") === scrolled) {
+					return;
+				}
+
 				if (scrolled) {
 					header.setAttribute("data-scrolled", "");
 				} else {
@@ -172,33 +155,21 @@ const { overlay = false } = Astro.props;
 
 			setScrolled(window.scrollY > SCROLL_THRESHOLD);
 
-			const sentinel = document.querySelector<HTMLElement>(
-				"[data-nav-sentinel]",
+			let scrollFrame = 0;
+			const updateScrolled = () => {
+				scrollFrame = 0;
+				setScrolled(window.scrollY > SCROLL_THRESHOLD);
+			};
+
+			window.addEventListener(
+				"scroll",
+				() => {
+					if (!scrollFrame) {
+						scrollFrame = requestAnimationFrame(updateScrolled);
+					}
+				},
+				{ passive: true, signal },
 			);
-			let sentinelObserver: IntersectionObserver | null = null;
-
-			if ("IntersectionObserver" in window && sentinel) {
-				sentinelObserver = new IntersectionObserver(
-					(entries) => {
-						const entry = entries[entries.length - 1];
-
-						if (entry) {
-							setScrolled(!entry.isIntersecting);
-						}
-					},
-					{ threshold: 0 },
-				);
-				sentinelObserver.observe(sentinel);
-			} else {
-				const updateScrolled = () =>
-					setScrolled(window.scrollY > SCROLL_THRESHOLD);
-
-				updateScrolled();
-				window.addEventListener("scroll", updateScrolled, {
-					passive: true,
-					signal,
-				});
-			}
 
 			const toggle = header.querySelector<HTMLButtonElement>(
 				"[data-menu-toggle]",
@@ -209,8 +180,6 @@ const { overlay = false } = Astro.props;
 			if (!toggle || !menu) {
 				return () => {
 					controller.abort();
-					resizeObserver?.disconnect();
-					sentinelObserver?.disconnect();
 				};
 			}
 
@@ -327,8 +296,6 @@ const { overlay = false } = Astro.props;
 
 			return () => {
 				controller.abort();
-				resizeObserver?.disconnect();
-				sentinelObserver?.disconnect();
 				header.classList.remove("menu-open");
 			};
 		}
@@ -359,22 +326,23 @@ const { overlay = false } = Astro.props;
 
 <style>
 	.site-header {
-		--header-ink: var(--text-primary);
-		--header-muted: var(--text-secondary);
-		--header-accent: var(--accent);
-		--header-surface: color-mix(
-			in srgb,
-			var(--surface-bg) 86%,
-			transparent
-		);
-		--header-line: rgb(var(--gray-light));
-		--header-control-border: rgb(var(--gray-light));
-		--header-control-bg: var(--surface-bg);
-		--header-hover: rgb(var(--gray-light));
-		--header-blur: 10px;
+		--header-ink: #f6f2ea;
+		--header-muted: rgb(246 242 234 / 0.68);
+		--header-accent: #e7d2a2;
+		--header-surface: transparent;
+		--header-line: transparent;
+		--header-control-border: rgb(246 242 234 / 0.3);
+		--header-control-bg: rgb(8 12 19 / 0.18);
+		--header-hover: rgb(246 242 234 / 0.08);
+		--header-blur: 0px;
 		--header-scrolled-surface: rgb(8 12 19 / 0.68);
 		--header-scrolled-line: rgb(246 242 234 / 0.14);
 		--header-scrolled-blur: 14px;
+
+		/* Nav-only image backdrop. Tune the crop and scrim independently. */
+		--nav-background-position: 50% 25%;
+		--nav-background-scrim-opacity: 0.7;
+		--nav-background-top-strength: 0.45;
 
 		position: sticky;
 		top: 0;
@@ -390,32 +358,64 @@ const { overlay = false } = Astro.props;
 			backdrop-filter 0.22s ease;
 	}
 
-	.site-header--overlay {
-		--header-ink: #f6f2ea;
-		--header-muted: rgb(246 242 234 / 0.68);
-		--header-accent: #e7d2a2;
-		--header-surface: transparent;
-		--header-line: transparent;
-		--header-control-border: rgb(246 242 234 / 0.3);
-		--header-control-bg: rgb(8 12 19 / 0.18);
-		--header-hover: rgb(246 242 234 / 0.08);
-		--header-blur: 0px;
-	}
-
-	.site-header--overlay[data-scrolled],
-	.site-header--overlay.menu-open {
+	.site-header[data-scrolled],
+	.site-header.menu-open {
 		--header-surface: var(--header-scrolled-surface);
 		--header-line: var(--header-scrolled-line);
 		--header-blur: var(--header-scrolled-blur);
 	}
 
+	.site-header__background {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+		background-color: #090d15;
+		pointer-events: none;
+		transition: opacity 0.22s ease;
+	}
+
+	.site-header__background-image {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		border-radius: 0;
+		object-fit: cover;
+		object-position: var(--nav-background-position);
+	}
+
+	.site-header__background::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background-color: rgb(
+			7 10 16 / var(--nav-background-scrim-opacity)
+		);
+		background-image: linear-gradient(
+			to bottom,
+			rgb(5 8 13 / var(--nav-background-top-strength)) 0%,
+			transparent 100%
+		);
+		pointer-events: none;
+	}
+
+	.site-header[data-scrolled] .site-header__background,
+	.site-header.menu-open .site-header__background {
+		opacity: 0;
+	}
+
 	.bar {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 		width: 1120px;
 		max-width: 100%;
-		min-height: var(--nav-height, 4rem);
+		min-height: 4rem;
 		margin: 0 auto;
 		padding: 0 1.25rem;
 		box-sizing: border-box;
@@ -537,7 +537,7 @@ const { overlay = false } = Astro.props;
 		padding: 0.5rem 0.35rem;
 		color: var(--header-muted);
 		font-family: var(--font-sans);
-		font-size: 0.875rem;
+		font-size: 1.25rem;
 		font-weight: 500;
 		line-height: 1.2;
 		letter-spacing: 0.035em;
@@ -615,8 +615,9 @@ const { overlay = false } = Astro.props;
 		border-radius: 6px;
 		background-color: var(--header-control-bg);
 		color: var(--header-ink);
+		color-scheme: dark;
 		font: inherit;
-		font-size: 0.75rem;
+		font-size: 0.875rem;
 		letter-spacing: 0.02em;
 		cursor: pointer;
 		transition:
@@ -629,11 +630,7 @@ const { overlay = false } = Astro.props;
 		border-color: color-mix(in srgb, var(--header-ink) 42%, transparent);
 	}
 
-	.site-header--overlay .theme-control select {
-		color-scheme: dark;
-	}
-
-	.site-header--overlay .theme-control option {
+	.theme-control option {
 		background-color: #111722;
 		color: #f6f2ea;
 	}
@@ -652,7 +649,7 @@ const { overlay = false } = Astro.props;
 			grid-template-areas:
 				"brand theme toggle"
 				"nav nav nav";
-			grid-template-rows: var(--nav-height, 4rem) 0fr;
+			grid-template-rows: 4rem 0fr;
 			align-items: center;
 			column-gap: 0.45rem;
 			row-gap: 0;
@@ -662,7 +659,7 @@ const { overlay = false } = Astro.props;
 		}
 
 		.site-header.menu-open .bar {
-			grid-template-rows: var(--nav-height, 4rem) 1fr;
+			grid-template-rows: 4rem 1fr;
 		}
 
 		.brand {
@@ -673,6 +670,10 @@ const { overlay = false } = Astro.props;
 
 		.theme-control {
 			grid-area: theme;
+		}
+
+		.theme-control select {
+			font-size: 0.75rem;
 		}
 
 		.menu-toggle {
@@ -742,6 +743,7 @@ const { overlay = false } = Astro.props;
 
 	@media (prefers-reduced-motion: reduce) {
 		.site-header,
+		.site-header__background,
 		.bar,
 		.brand,
 		.brand-mark,
