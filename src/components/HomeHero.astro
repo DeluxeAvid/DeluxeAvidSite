@@ -38,12 +38,31 @@ const marqueeImages = await Promise.all(
   }),
 );
 
+// The original 13-photo queue looped in 80s (desktop) / 60s (mobile). Scale
+// the duration with the total image width so the linear scroll speed stays
+// the same as the queue grows.
+const originalImageCount = 13;
+const originalAspectTotal = marqueeImages
+  .slice(0, originalImageCount)
+  .reduce((total, image) => total + image.width / image.height, 0);
+const aspectTotal = marqueeImages.reduce(
+  (total, image) => total + image.width / image.height,
+  0,
+);
+const marqueeDurationScale =
+  originalAspectTotal > 0 ? aspectTotal / originalAspectTotal : 1;
+
 // The duplicate makes the -50% translate loop seamless without any JS.
 const slides = [...marqueeImages, ...marqueeImages];
 const eagerCount = 4;
 ---
 
-<section class="home-hero" aria-labelledby="home-hero-title" data-home-hero>
+<section
+  class="home-hero"
+  aria-labelledby="home-hero-title"
+  data-home-hero
+  style={`--hero-marquee-scale: ${marqueeDurationScale.toFixed(6)}`}
+>
   <div class="home-hero__inner">
     <HeroTitle id="home-hero-title" first={first} second={second} />
   </div>
@@ -91,7 +110,7 @@ const eagerCount = 4;
     --hero-band-overlap: calc(var(--hero-size) * 0.7);
     --hero-band-fade: calc(var(--hero-size) * 1.25);
     --hero-marquee-gap: clamp(0.75rem, 1.5vw, 1.25rem);
-    --hero-marquee-duration: 80s;
+    --hero-marquee-duration: calc(80s * var(--hero-marquee-scale, 1));
 
     position: relative;
     isolation: isolate;
@@ -188,7 +207,7 @@ const eagerCount = 4;
       --hero-band-height: clamp(13rem, 38svh, 20rem);
       --hero-band-overlap: calc(var(--hero-size) * 0.5);
       --hero-marquee-gap: 0.65rem;
-      --hero-marquee-duration: 60s;
+      --hero-marquee-duration: calc(60s * var(--hero-marquee-scale, 1));
 
       padding-block: 2rem 2.5rem;
     }
