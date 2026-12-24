@@ -102,6 +102,12 @@ PowerShell 執行：
 python scripts/word-to-mdx.py "Word文件名稱.docx" --date YYYY-MM-DD --description "文章描述"
 ```
 
+如需為單篇文章覆蓋 DOCX 中的特定字體，可重複使用 `--font-override SOURCE=TARGET`。例如，將 DOCX 的黑体轉為宋体：
+
+```powershell
+python scripts/word-to-mdx.py "Word文件名稱.docx" --date YYYY-MM-DD --description "文章描述" --font-override "黑体=宋体"
+```
+
 每次執行都必須提供：
 
 | 參數 | 說明 |
@@ -216,11 +222,27 @@ heroImage: ./images/埼玉縣.png
 
 修改前確認圖片確實存在於文章的 `images/` 資料夾。
 
+或者不必手動修改：轉換時加上 `--hero-image "檔名"`，指定放在 DOCX 旁邊（通常是專案根目錄）的頭圖，轉換器會將它複製到文章 `images/` 並直接寫入 `heroImage`。
+
 ### 5.3 圖片排版限制
 
 轉換器主要負責擷取圖片及保留圖片在文章中的位置。
 
 Word 的浮動圖片、文字環繞及錨定位置不會完整保留，部分複雜排版需要在 MDX 中手動整理。
+
+### 5.4 文字格式還原範圍
+
+轉換器以 DOCX 的實際格式為準，逐段落、逐字元還原以下設定：
+
+- 字體：依 Run 的 `w:rFonts`（含 `w:hint`）選擇西文或東亞字體；解析為等線時不輸出 `font-family`，改用站台預設字體。
+- 顏色：優先讀 `w:color/@w:val`，主題色（`themeColor`）也能輸出正確色值。
+- 字號、粗體、斜體、底線、刪除線、上下標：沿樣式鏈解析後輸出。
+- 對齊與首行縮排：縮排以 Word 的絕對點數（`w:ind/@w:firstLine`）輸出，`firstLineChars` 則以段落標記字號換算。
+- 空段落：保留為一行空白（`<br />`），以維持 Word 的段間距。
+- 超連結：保留連結內文字的格式，並以新分頁開啟；網址以運算式輸出，避免 MDX 再自動包一層連結。
+- 行距：轉換文章統一使用 `lineHeight: 1.5`（站台閱讀設定，非 Word 的單倍行距）。
+- 字體名稱同時輸出中英文兩種寫法（例如 宋体, SimSun），避免部分瀏覽器只認得其中一種而改用系統預設字體。
+- 需要修正 DOCX 內文的錯字時，用 --text-replace OLD=NEW（可重複），轉換器會在段落層級跨 Run 替換，不會改動原始 DOCX。
 
 ## 6. MDX 自訂元件
 
@@ -394,3 +416,62 @@ Git commit
 **使用原則：**
 
 Word 負責撰寫，轉換器負責生成文章結構，Astro 負責最終呈現。轉換器不會取代轉換後的人工檢查。
+
+與助手協作發文時，改用第 10 節的約定流程：助手提供命令，使用者執行。
+
+## 10. 發文約定（與助手協作）
+
+日常發文不需要自己拼命令。流程固定為：使用者準備檔案並告知資訊 → 助手讀取根目錄、確認檔名並提供命令 → 使用者貼進 VS Code 終端機執行 → 助手檢查產出並決定是否追加命令。
+
+### 10.1 分工
+
+| 角色 | 負責內容 |
+|---|---|
+| 使用者 | 將 DOCX 及頭圖複製到專案根目錄；告知文章類型、日期、描述；執行助手提供的命令 |
+| 助手 | 讀取根目錄確認檔名與圖片規格；計算 slug；提供可直接貼上的完整命令；轉換後檢查 frontmatter、`heroImage`、圖片順序與正文 |
+
+### 10.2 發文前需要提供的資訊
+
+只需三項，檔名不用提供，助手直接讀取根目錄：
+
+1. 文章類型：`blog`（部落格）或 `essay`（隨筆）。
+2. 發布日期：`YYYY-MM-DD`。
+3. 文章描述（簡介）：不可空白。
+
+### 10.3 命令範本
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python scripts/word-to-mdx.py "<DOCX 檔名>.docx" --hero-image "<頭圖檔名>.png" --date YYYY-MM-DD --description "<文章描述>"
+```
+
+例如：
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python scripts/word-to-mdx.py "我的遊戲收藏.docx" --hero-image "我的遊戲收藏-頭圖.png" --date 2026-12-02 --description "整理個人遊戲收藏及相關資料。"
+```
+
+### 10.4 隨筆的額外步驟
+
+轉換器固定輸出到 `src/content/blog/`，隨筆轉換後需要搬移整個文章目錄：
+
+```powershell
+Move-Item "src\content\blog\<slug>" "src\content\essays\<slug>"
+```
+
+`<slug>` 由 DOCX 檔名轉拼音產生，助手會先算好再寫進命令。`index.md` 與 `images/` 一起搬移，圖片相對路徑不受影響。
+
+### 10.5 頭圖規格
+
+- 建議與 DOCX 同名並加上「-頭圖」後綴，方便對應。
+- 寬高比約 2:1（正文頭圖以 1020×510 呈現；列表卡片為 800×450 裁切）。
+- 寬度至少 1020 像素，格式使用 `.png` 或 `.jpg`。
+- 轉換器會將頭圖複製到 `images/`，並寫入 `heroImage: ./images/<檔名>`。
+
+### 10.6 邊界與安全原則
+
+- 不改動 DOCX 原文。錯字用 `--text-replace "舊=新"`、字體用 `--font-override "黑体=宋体"` 在命令中處理。
+- 若同名文章目錄已存在，轉換器會中止且不覆寫。需要重新轉換時，先備份，再由使用者執行刪除命令。
+- 轉換完成後不自動 Git 提交、推送或部署，等使用者確認。
+- 助手在轉換後檢查產出，必要時提供後續命令或局部修正，並說明修改範圍。
