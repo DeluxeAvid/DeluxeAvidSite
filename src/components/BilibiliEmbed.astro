@@ -1,0 +1,141 @@
+
+---
+interface Props {
+  id: string;
+  title?: string;
+  cover: string;
+}
+
+const {
+  id,
+  title = "Bilibili Video",
+  cover,
+} = Astro.props;
+---
+
+<div class="bilibili-embed" data-bilibili-embed data-video-id={id}>
+  <button
+    class="video-preview"
+    type="button"
+    data-bilibili-play
+    aria-label={`播放影片：${title}`}
+  >
+    <img src={cover} alt={title} loading="lazy" />
+    <span class="play-button" aria-hidden="true"></span>
+  </button>
+
+  <div class="video-footer">
+    <span>{title}</span>
+    <a
+      href={`https://www.bilibili.com/video/av${id}/`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      在 Bilibili 觀看 ↗
+    </a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const button = event.target.closest("[data-bilibili-play]");
+    if (!button) return;
+
+    const container = button.closest("[data-bilibili-embed]");
+    if (!container) return;
+
+    const videoId = container.getAttribute("data-video-id");
+    if (!videoId) return;
+
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://player.bilibili.com/player.html?aid=${videoId}&autoplay=1&danmaku=0`;
+    iframe.title = button.getAttribute("aria-label") || "Bilibili Video";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+    container.replaceChild(iframe, button);
+  });
+</script>
+
+<style>
+  .bilibili-embed {
+    width: 100%;
+    margin: 1.5rem 0;
+  }
+
+  .video-preview {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: #000;
+    cursor: pointer;
+  }
+
+  .video-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 48px;
+    border-radius: 12px;
+    background: #00aeec;
+    transform: translate(-50%, -50%);
+    transition: background 0.2s;
+  }
+
+  .play-button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 16px solid white;
+    transform: translate(-40%, -50%);
+  }
+
+  .video-preview:hover .play-button {
+    background: #008fc7;
+  }
+
+  .bilibili-embed :global(iframe) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+  }
+
+  .video-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .video-footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .video-footer a:hover {
+    text-decoration: underline;
+  }
+</style>
